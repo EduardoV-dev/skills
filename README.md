@@ -204,6 +204,14 @@ Before publishing, verify discovery locally from this repository with `npx skill
 on the code being changed. Explicit standards checks use the same rules; use other skills for functional
 code reviews. Load newly applicable guidance when the scope changes, and run relevant project checks.
 
+Skill selection follows the task's intended changes, resolved from the request and relevant context.
+Prose-only documentation and skill-instruction edits use matching task guidance without unrelated
+application coding rules.
+Selection follows changed behavior and contracts, not file extensions: executable examples, runtime
+configuration, schemas, and API contracts can still require coding/domain rules. Mixed tasks load rules
+for affected responsibilities. Reuse unchanged guidance; implementation does not trigger automatic
+mini-reviews or per-rule review bookkeeping. Formal review requires an explicit request.
+
 See [implementation checks](skills/ev-code-rules/references/generation-review.md) and
 [workflow verification](skills/ev-code-rules/references/generation-verification.md).
 

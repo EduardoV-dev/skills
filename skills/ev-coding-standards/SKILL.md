@@ -1,6 +1,6 @@
 ---
 name: ev-coding-standards
-description: "Trigger: coding, implementing, checking standards, updating skills. Load applicable installed EV standards before edits and manage check/fix/update workflows."
+description: "Trigger: code implementation, standards check/fix, installed standards update. Load scoped EV coding rules and manage check/fix/update workflows."
 license: Apache-2.0
 metadata:
   author: "eduardovdev"
@@ -12,6 +12,8 @@ metadata:
 ## Activation Contract
 
 Load before implementing or changing code, and for standards check, fix, or update requests.
+Resolve intended changes from the request and relevant context first. Prose-only docs
+or skill-instruction edits do not activate coding rules unless they change governed code/contracts.
 Use the selected installed skills and their bundled references as the rule source.
 
 ## Hard Rules
@@ -54,8 +56,10 @@ Use the selected installed skills and their bundled references as the rule sourc
 For explicit check/fix requests, show every
 finding with severity, evidence, impact, minimal fix, and fixed/remaining status when applicable.
 Include scope, installed rule paths/available metadata, results, and verification gaps.
-During generation, record rule selection and completion checks internally; do not emit a separate
-standards report or summary. Surface blockers, required decisions, and material verification gaps.
+During generation, retain rule selection and completion checks in task context. Use the normal concise
+completion response to report changes, relevant checks/results, blockers, required decisions, and material
+verification gaps. Detailed standards reports belong to explicit check/fix requests; honor user requests
+for rule sources or verification details.
 For explicit setup/update, report the actual installation method, changed revision/links when available,
 and restart requirements.
 

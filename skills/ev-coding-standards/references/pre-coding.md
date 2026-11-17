@@ -3,6 +3,13 @@
 Read complete guidance once per active context; reuse already-loaded, unchanged rules. Before affected
 work, reload missing/changed guidance and load newly applicable rules, not the entire selection again.
 
+Before selecting coding rules, resolve intended changes from the request and relevant context;
+clarify ambiguous changes before editing. Prose-only documentation, skill instructions, and unrelated
+non-code work use matching task guidance without
+loading coding rules. Do not decide by extension alone: executable examples, runtime configuration,
+schemas, or API contracts can require applicable rules. Editing a rule's prose requires its owning
+guidance, not every technology it mentions. For mixed tasks, select by affected responsibilities.
+
 1. Read the target project's applicable instructions. Inspect the intended files, their owning
    package/configuration, relevant callers/contracts/tests, and actual runtime/technology usage.
    Inspect the owning project's formatter/linter, installed versions, inherited configuration,
@@ -28,7 +35,7 @@ work, reload missing/changed guidance and load newly applicable rules, not the e
    | First-party JSON API producers/consumers or pagination implementation | `ev-api-contracts` plus applicable backend/TypeScript rules |
    | PostgreSQL schema, timestamp handling, transactions, or locking | `ev-postgres` |
 
-5. Record internally the scope, selected installed rule paths, and available skill metadata/version.
+5. Retain the scope, selected installed rule paths, and available skill metadata/version in task context.
    Resolve references relative to each installed skill; do not search for an upstream checkout or run
    Git provenance checks on it. Missing source revision/dirty-state information is not a blocker, and
    the target project's Git revision is not an installed skill's revision. Reuse rules without starting a review, spawning
@@ -48,6 +55,7 @@ standards check/fix uses the check-and-fix workflow instead.
 Before completing implementation, run relevant documented project checks and verify affected integration.
 Reuse successful results only while they cover the completed state. Do not require review checkpoints,
 per-rule evidence records, or final review-coverage reconciliation. A pre-existing defect outside the
-task is not permission to expand the change. Report what works and material verification gaps without
-a separate standards report or claims of full compliance. Explicit standards check/fix requests use the
+task is not permission to expand the change. Use the normal concise completion response to report changes,
+relevant checks/results, and material verification gaps; honor user requests for rule sources or verification
+details. Automated checks alone do not establish full compliance. Explicit standards check/fix requests use the
 check-and-fix workflow and chat report with every finding over the entire requested scope.

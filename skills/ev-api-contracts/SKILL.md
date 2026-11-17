@@ -73,8 +73,9 @@ For review-only work, report contract violations without starting an implementat
 
 ## Output Contract
 
-For explicit standards checks, report every evidenced finding. During generation,
-apply and verify these rules internally without a separate standards report or summary; surface blockers.
+For explicit standards checks, report every evidenced finding. During generation, apply and verify these
+rules. Use the normal concise completion response for changes, relevant checks/results, and blockers;
+detailed standards reports belong to explicit checks. Honor requests for rule sources or verification details.
 At the pagination decision gate, return only the recommendation and one question; wait for the answer.
 
 ## References

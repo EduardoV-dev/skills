@@ -57,6 +57,14 @@ Resolve references relative to each selected installed skill. Normal skill use m
 clone, or require the upstream repository or its Git state. Use installed paths and available skill
 metadata for provenance; unavailable source revisions do not block work.
 
+Before loading skill bodies, resolve the current task's intended changes from the request and relevant
+context. Select guidance for that scope, not every skill associated with the repository or earlier
+tasks. If the intended changes are ambiguous, clarify before editing.
+For prose-only documentation, skill instructions, or other non-code edits, load matching task guidance
+without unrelated coding rules. Select by changed behavior and contracts, not file extension alone:
+executable examples, runtime configuration, schemas, and API contracts may need coding/domain rules.
+For mixed work, load rules for affected responsibilities; reselect when scope expands.
+
 Before each task, match its intent, target files, and actual technology usage to available skill
 activation descriptions. Load the complete matching `SKILL.md` files and their required references
 before acting; reuse unchanged full guidance already available in the active context rather than
@@ -77,9 +85,10 @@ Apply standards as coding guidance and run relevant project checks, including af
 Do not automatically review work units, assess every rule after implementation, keep review-evidence
 ledgers, or reconcile review coverage at handoff. Reuse check results only while they cover the completed
 state. Before compaction retain task/check context; afterward verify current changes and reload missing
-full rules. Record installed rule paths, available skill metadata, and performed checks internally;
-do not emit a separate review report or standards summary. Surface unresolved blockers,
-required decisions, and material verification gaps. For explicit standards checks/fixes, report every finding with severity, location, rule, evidence,
+full rules. Retain installed rule paths, available skill metadata, and performed checks in task context.
+Use the normal concise completion response to report changes, relevant checks/results, unresolved blockers,
+required decisions, and material verification gaps. Detailed standards reports belong to explicit check/fix
+requests; honor user requests for rule sources or verification details. For explicit standards checks/fixes, report every finding with severity, location, rule, evidence,
 impact, minimal fix, and fixed/remaining status when applicable. Use other skills for functional reviews.
 
 Use the skill tool when available; otherwise read the resolved local `SKILL.md` directly and follow

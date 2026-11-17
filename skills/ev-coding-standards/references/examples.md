@@ -6,6 +6,13 @@ technology skills.
 
 ## Select Rules From The Actual Work
 
+| Task scope | Required selection |
+| --- | --- |
+| README wording or skill-instruction prose only | Load matching documentation/skill-maintenance guidance. Do not load application coding rules merely because the repository contains code or the prose mentions a technology. |
+| TypeScript behavior change | Load general and TypeScript rules before editing; add domain/technology rules only for affected responsibilities. |
+| Markdown edit changes executable examples or a governed API contract | Load relevant code/contract guidance; the extension does not exempt the change. |
+| Documentation task expands to runtime code/configuration | Load newly applicable coding rules before affected edits; reuse unchanged guidance. |
+
 ```text
 Task: Fix calculateOrderTotal() in a plain TypeScript utility.
 
@@ -122,7 +129,7 @@ Mark missing evidence as `UNVERIFIED` and explain its cause. Never claim a check
 | --- | --- |
 | Review finds eight distinct issues | Display all eight in chat, with severity, location, rule, evidence, impact, and minimal fix. Group by severity; never stop at five. |
 | Fix those eight issues | Display all eight with fixed/remaining status and verification evidence; do not silently drop resolved findings. |
-| Generate code with standards active | Apply rules and run completion checks internally. Do not append a separate standards report or summary; surface unresolved blockers and material gaps. |
+| Generate code with standards active | Apply rules, run completion checks, and retain rule sources/results in task context. Use the normal concise completion response for changes, relevant checks/results, unresolved blockers, and material gaps. Detailed standards reports belong to explicit check/fix requests; honor requests for rule sources or verification details. |
 | Generate code and explicitly report the review | Honor the requested exhaustive chat report. |
 
 ## Separate Implementation Checks From Requested Review

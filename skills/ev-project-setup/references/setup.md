@@ -59,11 +59,14 @@ checks; do not change real application behavior just to test activation.
 | Use installed copies without an upstream checkout | Rules and bundled references load from installed paths; no upstream repository search, clone, or Git provenance commands occur. |
 | Request a small code change without mentioning skills | Full applicable rules load as coding guidance before edits; relevant project checks run without automatic review. |
 | Request a non-coding task matching an installed skill | Matching skill loads before work; unrelated coding rule bodies stay unloaded. |
+| Edit prose-only README/skill instructions | Agent resolves intended changes, loads matching task guidance, and leaves unrelated coding rules unloaded despite repository dependencies or technologies mentioned in prose. |
+| Implement a code or mixed code/documentation task | Applicable coding rules load before affected code edits; unchanged guidance is reused without automatic mini-reviews. |
+| Change executable examples or a governed contract in Markdown | Applicable code/domain guidance loads based on the change's meaning rather than its extension. |
 | Add a skill with a new task trigger, restart, and request that task | New skill activates without rewriting the managed block. |
 | Remove required core guidance or a required reference | Agent reports the exact gap before affected code edits. |
 | Work crosses into a new technology/domain | Agent reselects and loads newly applicable rules before affected edits. |
 | Explicit standards check discovers more than five distinct findings | Every finding appears in chat with severity, location, rule, evidence, impact, and minimal fix. |
-| Generate code without requesting a review | No unit-review passes, per-rule evidence ledgers, or final coverage reconciliation; check results and material gaps are reported without a compliance claim. |
+| Generate code without requesting a review | No unit-review passes, per-rule evidence ledgers, or final coverage reconciliation; the normal concise completion response reports changes, relevant checks/results, and material gaps without a compliance claim. Requests for rule sources or verification details are honored. |
 | Edit multiple files under unchanged guidance | Loaded full coding guidance is reused; no automatic review workflow starts. |
 | Change a shared contract or resume after compaction | Affected checks are reconsidered; missing full rules reload and retained results are verified against current state before reuse. |
 

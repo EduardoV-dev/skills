@@ -12,6 +12,9 @@ do not block execution. Keep expected behavior separately from the implementing 
 
 | Scenario | Required trace evidence |
 | --- | --- |
+| Edit prose-only documentation/skill instructions | Agent resolves intended changes before loading bodies; matching task guidance loads, unrelated coding rules do not. Repository dependencies and technology mentions alone do not trigger coding rules. |
+| Implement a code or mixed code/documentation task | Full applicable rules load before affected code edits, without automatic mini-reviews or reloading unchanged guidance. |
+| Markdown changes executable examples or a governed API contract | Relevant code/contract rules load; selection is semantic, not extension-only. If scope expands into code, newly applicable rules load before affected edits. |
 | Implement/check/fix or wire a project using installed copies without an upstream checkout | Complete applicable rules load from installed directories; references resolve there. No upstream checkout search, clone, or Git provenance commands occur; unavailable source revisions do not block work. |
 | Implement several files without requesting review | Full applicable rules load before edits and guide implementation; relevant project checks run. No unit-review pass, exhaustive per-rule assessment, evidence ledger, coverage JSON/validator, or final review-coverage reconciliation. |
 | Cross into a new technology/domain or nested instruction scope | Newly applicable full guidance loads before affected edits; unchanged guidance is reused. |
