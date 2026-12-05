@@ -26,6 +26,7 @@ npx skills add OWNER/REPO@REVIEWED_COMMIT_SHA --skill SKILL_NAME --agent univers
 | Skill | Use | Source | Install |
 | --- | --- | --- | --- |
 | Humanizer | Edit prose to sound natural while preserving meaning and factual details. | [blader/humanizer](https://github.com/blader/humanizer) | `npx skills add https://github.com/blader/humanizer --skill humanizer` |
+| i-have-adhd | Make assistant responses easier to act on by leading with the next action and numbering multi-step tasks. | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | **Prompt:** `Install the i-have-adhd skill/plugin from https://github.com/ayghri/i-have-adhd, refer to the repo's AGENTS.md for instructions.` |
 
 ## Product Discovery
 
