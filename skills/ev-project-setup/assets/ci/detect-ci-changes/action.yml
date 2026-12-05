@@ -1,0 +1,19 @@
+name: Detect CI changes
+description: Check whether a pull request changes the application or its verification inputs.
+inputs:
+  paths:
+    description: Newline-separated literal paths relative to the repository root.
+    required: true
+outputs:
+  affected:
+    description: Whether verification should run.
+    value: ${{ steps.diff.outputs.affected }}
+runs:
+  using: composite
+  steps:
+    - id: diff
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        WATCH_PATHS: ${{ inputs.paths }}
+      run: bash "$GITHUB_ACTION_PATH/detect.sh"

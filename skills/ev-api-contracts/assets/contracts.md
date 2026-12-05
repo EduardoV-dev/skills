@@ -49,14 +49,14 @@ Both branches include a string `message`. Keep client errors free of internal de
 
 ## Resource Update Preconditions
 
-Choose concurrency protection according to the operation's invariant. When protecting stale user edits,
-require the last-read version in update bodies, including PATCH; prefer a suitable integer version,
-otherwise require `lastKnownUpdatedAt: string`, the last-read timezone-qualified `updatedAt` preserved
-at database precision. Neither token is writable entity data. Preserve established API preconditions.
-When optimistic locking applies, follow the [contract](../references/optimistic-locking.md): atomically match the token
-with identity and authorization scope, advance it, and return its persisted new value. A failed match returns
+Choose concurrency protection according to the operation's invariant. When optimistic locking applies,
+use an integer `version` column and expose `version` in resource reads and successful update responses.
+Require the last-read `lastKnownVersion` on update bodies, including PATCH. It is a precondition,
+not writable entity data. Creates do not require it.
+Follow the [contract](../references/optimistic-locking.md): atomically match the version with identity
+and authorization scope, increment it, and return the persisted version. A failed version match returns
 HTTP 409 in `ApiResponse<T>`'s failure branch with a safe refresh instruction, preserving established
-authorization/not-found handling. Creates do not require this precondition.
+authorization/not-found handling.
 
 ## Health-Check Exception
 

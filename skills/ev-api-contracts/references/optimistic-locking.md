@@ -1,37 +1,32 @@
 # Optimistic Locking For Resource Updates
 
 Apply this contract when a stale user edit must not overwrite another change; not every update needs
-optimistic locking. Preserve existing API preconditions unless a compatible change is planned. Prefer
-a suitable integer version as the token, reusing an existing version column where appropriate; otherwise
-use a reliably advancing `updated_at`. Require the resource's last-read token in update bodies, including
-partial updates: use the established version field contract or `lastKnownUpdatedAt` for timestamps.
-Never use the client's current local time. Validate tokens
-before mutation, preserving version range and precision end to end. Keep creates outside this precondition.
+optimistic locking. Always use a non-null, server-owned integer `version` column. Reuse a suitable
+column or add one; never use `updated_at` or another timestamp as the token. Initialize the version on
+creation and expose it as `version` on reads and successful updates. Require the last-read
+`lastKnownVersion` on protected update bodies, including PATCH; validate it before mutation. Preserve
+established version field names where changing them would break clients. Creates do not require this
+precondition.
 
 ## Perform One Conditional Write
 
-Keep the selected token comparison inside the database update alongside resource identity, ownership/tenant
+Keep the version comparison inside the database update alongside resource identity, ownership/tenant
 scope, and applicable domain predicates. Bind all values; never interpolate request values into SQL.
 An earlier read may establish authorization or domain rules, but cannot replace the atomic comparison.
 
 ```sql
--- Schematic bound-parameter SQL; adapt binding and result retrieval to the installed database.
+-- PostgreSQL example with schematic bound parameters.
 UPDATE resources
 SET name = :name,
-    updated_at = :nextUpdatedAt
+    version = version + 1
 WHERE id = :id
   AND tenant_id = :authorizedTenantId
-  AND updated_at = :lastKnownUpdatedAt;
+  AND version = :lastKnownVersion
+RETURNING version;
 ```
 
-This illustrates the timestamp fallback. For a version column, match `version = :lastKnownVersion`
-and atomically advance the version instead; return the persisted version. Ensure the version cannot wrap
-or be reused, and represent large integers without JavaScript precision loss.
-
-Here `authorizedTenantId` comes from verified authorization, and `nextUpdatedAt` is server-owned and
-strictly later than the matched timestamp at the column's precision. Whitelist writable fields;
-`lastKnownUpdatedAt` is comparison metadata, never an entity field or the value assigned to `updated_at`.
-Never spread the whole request body into a persistence update.
+Here `authorizedTenantId` comes from verified authorization. Whitelist writable fields and bind
+`lastKnownVersion` only as a precondition. Never spread the whole request body into a persistence update.
 
 | Database outcome | Required behavior |
 | --- | --- |
@@ -54,32 +49,32 @@ their edits before resubmitting, rather than automatically replaying the stale p
 Update the client cache with the persisted new token before submitting subsequent edits. Do not share a
 token across unrelated operations unless they genuinely belong to the same concurrency boundary.
 
-## Preserve An Exact, Changing Token
+## Preserve An Exact, Increasing Version
 
-- For a timestamp token, validate a timezone-qualified ISO-8601 string at the stored precision; reject
-  impossible dates. Preserve existing higher-precision contracts until a safe migration is complete.
-- Preserve database precision in reads, response serialization, client storage, request validation,
-  database binding, and comparison. Do not pass microsecond tokens through JavaScript `Date`, truncate
-  them to milliseconds, or compare formatted timestamp text instead of database timestamp values.
-- Advance `updated_at` atomically for every accepted update, including no-op patches. Do not assume
-  clock resolution or transaction-stable `now()` guarantees a different value. Use a database-compatible
-  mechanism that produces a strictly later value at stored precision; verify driver/ORM behavior.
-- Ensure every writer affecting the protected concurrency boundary advances the same timestamp,
-  including background jobs and administrative paths. If the schema or driver cannot preserve and advance the token, surface the
-  limitation before claiming optimistic-lock protection; do not silently weaken the comparison.
-- For JavaScript applications using PostgreSQL, use `timestamptz(3)` for application-owned system
-  timestamps and follow the [PostgreSQL trigger pattern](../../ev-postgres/references/locking.md).
+- Validate the version against the column's integer range. Preserve its exact value through reads,
+  JSON, client storage, validation, binding, and comparison. In JavaScript, use decimal strings for
+  versions whose column range exceeds safe integers; validate their syntax and bounds without coercing
+  them to numbers.
+- Every writer affecting the protected concurrency boundary must advance the version atomically,
+  including background jobs, administrative writes, and no-op updates. Choose a range that can handle
+  the expected lifetime write count; never reset, wrap, or reuse a version within that boundary.
+
+## Migrate Existing Timestamp Preconditions
+
+Backfill a non-null version and make all relevant writers advance it before exposing versions to
+clients. Coordinate the API cutover with consumers: expose versions on reads first, have clients
+refresh to obtain one, and retire the legacy contract after migration. Preserve any legacy precondition
+during an explicit compatibility period; a version-protected update must never fall back to a timestamp.
 
 ## Verification Scenarios
 
 Verify behavior through the real persistence boundary, not only mocked query calls:
 
-1. A matching version or timestamp updates one authorized resource and returns its precisely serialized new token.
-2. A stale token returns 409, leaves persisted fields unchanged, and produces no success side effects.
-3. Two concurrent updates using the same token yield exactly one success and one conflict. Also check
-   rapid successive/no-op updates: the selected token advances and the previous token cannot be reused.
-4. Missing/null tokens, non-strings, impossible dates, absent timezones, and excess fractional digits
-   fail validation as applicable. Valid timestamp offsets and the stored precision survive a full round trip;
-   version tokens retain their exact integer value.
+1. A matching version updates one authorized resource and returns its exact persisted new version.
+2. A stale version returns 409, leaves persisted fields unchanged, and produces no success side effects.
+3. Two concurrent updates using the same version have exactly one winner. Check rapid and no-op
+   updates too: each accepted write advances the version and the previous version cannot be reused.
+4. Missing, null, fractional, out-of-range, or incorrectly represented versions fail validation.
+   Valid versions retain their exact integer value through a full round trip.
 5. Missing/deleted resources and unauthorized or cross-tenant attempts retain the existing safe policy;
    database failures remain internal errors and transactional related writes roll back on conflict.

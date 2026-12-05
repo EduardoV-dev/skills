@@ -1,57 +1,62 @@
 ---
 name: ev-project-setup
-description: "Trigger: set up skills, wire skills into a project, refresh project skills. Maintain session/task skill activation in project AGENTS.md."
+description: "Trigger: bootstrap a repository, migrate an existing project, wire or refresh skills. Build a starter or adopt the EV layout and tooling."
 license: Apache-2.0
 metadata:
   author: "eduardovdev"
-  version: "1.0"
+  version: "1.2"
 ---
 
 # EV Project Setup
 
 ## Activation Contract
 
-Use when asked to wire installed skills into a project or refresh its skill-loading instructions.
+Use for an explicit repository bootstrap, migration to EV conventions, setup repair, or skill wiring
+request. Do not run during ordinary implementation, review, or routine session startup.
 
 ## Hard Rules
 
-- Read [setup](references/setup.md) before acting. Use the explicit target directory; never substitute
-  an ancestor repository or change global configuration as a side effect.
-- Preserve project instructions and user changes. Own only the marked EV project-skills block;
-  append only missing `__pycache__/` and `*.py[cod]` entries to the project `.gitignore`.
-  Refuse malformed markers and symlinked setup files rather than overwriting them.
-- Resolve required skills before wiring. Do not install missing skills, copy rule bodies into
-  instructions, or assume that discovery means full rules were loaded.
-- Keep setup, implementation, checks, and reviews in the current agent thread. Respect plan mode.
+- Use the explicit target root. Preserve existing apps, choices, instructions, and unrelated changes;
+  never silently migrate layout or replace configs. A current setup leaves no diff on rerun.
+- Bootstrap and migration have exactly five visible numbered stages and at most four prompts.
+  Ask one stage at a time and wait; report known choices without asking again. Stage 5 never prompts.
+- In plan mode inspect and plan only. Use the stage 4 confirmation for all proposed installs and
+  writes. Keep work in the current agent thread; no global installs, commits, or publication.
 
 ## Decision Gates
 
 | Situation | Action |
 | --- | --- |
-| Required core skills unavailable | Report exact missing names and installation step; stop wiring. |
-| Applicable technology companion unavailable | Report coverage gap; do not claim that coverage. |
-| Conflicting project policy or malformed managed block | Preserve files; resolve the conflict before writing. |
-| Existing well-formed block | Refresh the managed block from the current template, preserve content outside its markers, and ensure both ignore entries exist. Repeated setup is idempotent. |
+| New project | Follow [bootstrap](references/bootstrap.md) to build and verify the chosen starter. |
+| Existing project asked to adopt the EV structure | Follow [migration](references/migration.md). Keep detected tooling by default; ask what to keep, adapt, or replace. |
+| Repair requested | Inspect first; reuse known choices and their stage numbers. Fill only confirmed gaps. |
+| Wire or refresh installed skills only | Follow [wiring](references/setup.md); skip the interview, installs, and scaffolding. |
+| Conflict, missing required guidance, or unsupported installer | Preserve existing files; report the exact blocker or coverage gap. |
 
 ## Execution Steps
 
-1. Inspect target guidance, workspace boundaries, manifests, and available skill metadata. Resolve
-   `ev-coding-standards` and `ev-code-rules`, preferring project-local copies; report shadowing.
-2. Read those core skills and the full setup reference. Identify relevant installed companions
-   without restricting future task selection to today's dependencies or a fixed skill list.
-3. Run this skill's `assets/setup_project.py <project-root>` with Python 3 to maintain instructions
-   and both Python ignore entries; in plan mode inspect only.
-4. Run the helper again with `--check`, inspect the diff, and follow the fresh-session checks in the
-   setup reference. Report structural verification separately from agent behavior.
+1. **1/5 — Repository layout:** Confirm monorepo or standalone. Monorepos use Turborepo + pnpm with
+   `apps/` and `packages/`; standalone apps and tooling live at the root. For migration, show proposed moves.
+2. **2/5 — Application stack:** Ask for the app type and stack for a new TypeScript project. For migration,
+   report the detected stack and preserve it unless a change was requested.
+3. **3/5 — Development tooling:** Ask once about tooling and integrations. For migration, show the
+   detected tools and ask the user to keep, adapt, or replace them.
+4. **4/5 — Review and confirm:** Show the resolved plan, including catalog skills, paths, tooling
+   decisions, and conflicts. Ask once for approval.
+5. **5/5 — Build and verify** (new) or **5/5 — Migrate and verify** (existing): Apply the approved
+   plan, wire skills, and verify the apps run. Use the wiring helper and its `--check`.
 
 ## Output Contract
 
-Report target/instruction path, changed or unchanged state, installed skill paths/available metadata,
-missing coverage, checks, and fresh-session verification gaps. Require an agent restart to reload
-instructions; for OpenCode, quit and restart it.
+Report the target, start commands, selected skills and tooling, checks run, and remaining blockers.
+For migration, also report the moves, tooling kept or changed, and results compared with the baseline.
+For wire-only requests also report the wiring path, changed/unchanged state, and missing coverage.
+Distinguish fresh-session behavior from file checks; restart the agent to reload changed instructions.
 
 ## References
 
-- [Setup workflow and behavioral checks](references/setup.md)
+- [Bootstrap stages and catalog installs](references/bootstrap.md)
+- [Migrate an existing project](references/migration.md)
+- [Project wiring and behavioral checks](references/setup.md)
 - [Managed project instructions](assets/project-instructions.md)
 - [Project wiring helper](assets/setup_project.py)

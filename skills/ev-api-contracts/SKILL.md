@@ -42,18 +42,18 @@ For review-only work, report contract violations without starting an implementat
 - Select the simplest concurrency mechanism that preserves the business invariant, following the
   backend concurrency decision table. Do not require optimistic locking for every update; preserve
   established API preconditions unless a compatible change is explicitly planned.
-- When protecting stale user edits, require the last-read optimistic token on resource-update bodies:
-  prefer a suitable integer version, otherwise use `lastKnownUpdatedAt`. Apply the complete
+- For optimistic locking, always use an integer `version` column; never use a timestamp. Require
+  `lastKnownVersion` on resource-update bodies, including PATCH. Follow the
   [optimistic-locking contract](references/optimistic-locking.md): atomically match resource identity,
-  authorization scope, and the token; advance the server-owned token.
+  authorization scope, and the last-read version; increment and return the persisted version.
   Continue only for one updated row; zero matches return HTTP 409 through the ordinary failure envelope,
-  preserving established authorization/not-found policy. Keep exact timestamp precision end to end.
+  preserving established authorization/not-found policy. Preserve the exact integer version end to end.
 
 ## Decision Gates
 
 | Use case | Recommendation |
 | --- | --- |
-| Resource update | Select concurrency protection for the invariant; for stale user edits require a version or reliable timestamp and return HTTP 409 on conflict. |
+| Resource update | Select concurrency protection for the invariant; when optimistic locking applies, require a version and return HTTP 409 on conflict. |
 | Health endpoint | Return direct `HealthResponse`; aggregate actual checks and use HTTP 200 or 503. |
 | Numbered pages, random page access, exact totals | Offset; note count/deep-offset costs and shifting rows. |
 | Sequential feeds, large or frequently changing datasets | Cursor; note lack of arbitrary page jumps. |
@@ -82,6 +82,6 @@ At the pagination decision gate, return only the recommendation and one question
 
 - [Contract template](assets/contracts.md): exported API/page types and cursor utility requirements.
 - [Optimistic locking](references/optimistic-locking.md): update preconditions, atomic writes, conflicts,
-  timestamp precision, and concurrency verification.
+  version representation, and concurrency verification.
 - [Paired examples and exceptions](references/examples.md): page envelopes, offset counts, cursor
   lookahead, ordering, and shared schema-aware utilities.

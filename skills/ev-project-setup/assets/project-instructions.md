@@ -19,13 +19,19 @@ without unrelated coding rules. Select by changed behavior and contracts, not fi
 executable examples, runtime configuration, schemas, and API contracts may need coding/domain rules.
 For mixed work, load rules for affected responsibilities; reselect when scope expands.
 
-Before each task, match its intent, target files, and actual technology usage to available skill
-activation descriptions. Load the complete matching `SKILL.md` files and their required references
-before acting; reuse unchanged full guidance already available in the active context rather than
-reloading it per file or edit. Reload missing/changed guidance and load newly applicable rules.
-Apply this to implementation, debugging, review, documentation, setup, and other
-workflows, including newly installed skills. Reevaluate when task scope changes. Discovery alone
-does not load rules; do not load unrelated skill bodies or limit selection to a fixed skill list.
+Select installed guidance on demand in two ways:
+
+- **Rules:** Before the first affected edit, use the planned files, owning package, and actual
+  behavior or technology to load the rules that govern the change. Repeat before editing newly
+  affected scope, including code, executable examples, configuration, and shared contracts.
+- **Task workflows:** Match the requested activity to skill descriptions. Load matching workflows
+  before acting, even when unnamed. Do not bootstrap, review, or clean up a project just because a
+  skill is installed or an ordinary edit touches related files.
+
+Load each matching `SKILL.md` and its required references; reuse unchanged full guidance already in
+context. Discover newly installed skills, but do not limit selection to a fixed list or treat
+discovery as loading. If `docs/backlog/README.md` defines the project's backlog workflow, follow it
+when planning or closing backlog work, including any linked OpenSpec change.
 
 Apply compatible instructions from all applicable skills together without requiring third-party skills.
 Follow the instruction hierarchy and applicable project guidance; do not treat skill origin as priority.

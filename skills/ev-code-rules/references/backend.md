@@ -60,22 +60,20 @@ Rule ID: `backend-optimistic-locking`.
 
   An atomic update here means a relative update or one with a concurrency-safe condition; every SQL
   UPDATE is atomic. Preserve established API preconditions rather than removing them implicitly.
-- When optimistic locking is needed, require the validated last-read token on update request bodies,
-  including partial updates. Prefer an integer version, reusing an existing suitable version column;
-  otherwise require the `lastKnownUpdatedAt` timestamp string with proven strict advancement.
-  Reject missing or malformed values and preserve exact version range and precision.
+- When optimistic locking is needed, always use a non-null, server-owned integer `version` column.
+  Reuse a suitable column or add one; never use a timestamp as the lock token. Require and validate
+  the last-read `lastKnownVersion` on update bodies, including PATCH.
 - Perform one atomic conditional update with resource identity, authorization/tenant scope, and
-  the selected version or timestamp in its predicate. A read-compare-write sequence is insufficient.
-  Treat the token as a precondition, never a writable entity field; bind parameters safely.
+  `version = lastKnownVersion` in its predicate; increment `version` in the same statement.
+  A read-compare-write sequence is insufficient. Bind `lastKnownVersion` as a precondition,
+  never as writable entity data.
 - Continue only when exactly one row updates, returning its persisted new token. Zero matches
   return HTTP 409 through the ordinary failure envelope with a safe refresh instruction, preserving
   existing authorization/not-found policy without revealing resource existence. Zero matches alone
   do not prove a stale token; do not convert unexpected database failures into conflicts.
-- Preserve exact token precision across database reads, serialization, clients, validation, and binding.
-  Do not round microseconds through JavaScript `Date` or unsafe integers through JavaScript numbers.
-  Every writer affecting the protected concurrency boundary must atomically advance its token, even for
-  rapid/no-op writes; clock resolution alone is insufficient. For JavaScript/PostgreSQL system timestamps use `timestamptz(3)` with safe migration
-  of existing higher-precision values; see [PostgreSQL rules](../../ev-postgres/references/locking.md).
+- Preserve the exact integer version across reads, serialization, clients, validation, and binding.
+  Never convert versions outside JavaScript's safe-integer range to numbers. Every writer affecting
+  the protected concurrency boundary must atomically advance the version, including on no-op updates.
 - Never retry without the predicate or overwrite using a silently refreshed token. Run success side
   effects only after successful persistence; roll back related transactional writes on conflict. Sync
   the client cache with the returned token before subsequent edits. Avoid sharing tokens between unrelated
@@ -179,4 +177,4 @@ Use the project's shared-contract package for genuinely shared schemas; keep fun
 - API envelopes and pagination metadata match their contracts; cursor checks cover malformed input,
   round trips, tied timestamps, boundaries, reset signaling/client restart, and backward navigation when requested.
 - Concurrency mechanisms protect the operation's invariant; where optimistic locking applies, stale
-  tokens fail atomically with HTTP 409 and all relevant writers advance the selected token.
+  versions fail atomically with HTTP 409 and all relevant writers advance the integer version.

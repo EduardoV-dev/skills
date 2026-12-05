@@ -22,11 +22,9 @@ Apply the general and backend rules alongside this skill.
 - Select the simplest concurrency mechanism that preserves the invariant: standard update, atomic
   relative/conditional update, optimistic locking for stale edits, or a transaction with pessimistic
   locks when needed. Follow [the decision guidance](references/locking.md).
-- For optimistic locking, prefer an integer version (reuse an existing suitable column); otherwise use
-  `updated_at`. Compare and advance the token atomically, including on no-op updates. Every writer
-  affecting that concurrency boundary must participate.
-- For timestamp tokens, use the [trigger pattern](references/locking.md) or another proven mechanism
-  that advances strictly at stored precision. A trigger does not replace the conditional write.
+- For optimistic locking, always use a non-null integer `version` column; reuse a suitable column or
+  add one. Never use `updated_at` as the token. Match the last-read version and increment it in the
+  same update. Every writer affecting that concurrency boundary must advance it, including on no-op writes.
 - Use a transaction for two or more mutations in one atomic operation. For pessimistic locking, acquire
   and hold all necessary locks in the transaction performing the protected work. Keep it short, acquire
   locks in a consistent order, configure timeouts, and retry deadlocks only when safe. Do not combine
@@ -36,10 +34,10 @@ Apply the general and backend rules alongside this skill.
 
 ## Execution Steps
 
-1. Inspect schema precision, existing tokens, writers, transactions, and consumers before changing them.
-2. Apply the [locking and trigger guidance](references/locking.md); preserve data during migrations.
-3. Verify the selected strategy's concurrent behavior and rollback; when using a token, verify rapid
-   updates and its database/client round trip.
+1. Inspect schema precision, existing versions, writers, transactions, and consumers before changing them.
+2. Apply the [locking guidance](references/locking.md); preserve data during migrations.
+3. Verify the selected strategy's concurrent behavior and rollback; for optimistic locking, verify
+   version advancement on rapid and no-op writes and an exact database/client round trip.
 
 ## Output Contract
 
@@ -47,4 +45,4 @@ Report material migration and verification gaps. For explicit standards checks, 
 
 ## References
 
-- [PostgreSQL locking and timestamp trigger](references/locking.md)
+- [PostgreSQL locking and timestamp precision](references/locking.md)

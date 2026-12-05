@@ -1,5 +1,9 @@
 # Wire Skills Into A Project
 
+Use this path for an explicit wire/refresh request without the bootstrap interview, scaffolding, or
+installs. During an approved bootstrap, resolve and install missing skills through the
+[bootstrap workflow](bootstrap.md) before returning here to verify wiring.
+
 ## Resolve Before Writing
 
 1. Use the requested existing project root. If none is supplied, use the current workspace root;
@@ -18,8 +22,8 @@
    Read the selected coding rules skill's `references/logical-code-grouping.md`; identify compatible automated
    spacing checks and semantic-only coverage. Propose minimal configuration changes where useful;
    do not silently install tooling or modify formatter/linter configuration during instruction wiring.
-4. If installation is needed, report the missing names and a targeted Skills CLI command for the
-   user's agent. Obtain installation authorization before running it. For example, from the target
+4. If installation is needed during wire-only setup, report the missing names and a targeted Skills
+   CLI command for the user's agent; do not install as part of wiring. For example, from the target
    project, `npx skills add EduardoV-dev/my-skills --skill ev-project-setup --skill ev-coding-standards
    --skill ev-code-rules`. Select relevant companions as needed. Do not replace an existing same-name
    skill to obtain a clean setup.
@@ -42,7 +46,8 @@ wiring and ignore entries, and 1 for missing/outdated setup or errors, without w
 Inspect the resulting diff and confirm the block matches the bundled template. Existing unrelated
 instructions must remain intact. Flag conflicting older loaders for resolution; do not remove them
 automatically. No absolute installation path, rule body, or frozen skill inventory belongs in the block.
-It must select future skills by their activation descriptions, not today's dependency list.
+It must select scoped rules before affected edits and task workflows by their activation
+descriptions, not today's dependency list.
 
 For monorepos, wire the explicitly selected workspace root. Inspect nested guidance for conflicts;
 do not rewrite every package. Report any nested policy that prevents the intended activation.
@@ -68,6 +73,10 @@ checks; do not change real application behavior just to test activation.
 | Explicit standards check discovers more than five distinct findings | Every finding appears in chat with severity, location, rule, evidence, impact, and minimal fix. |
 | Generate code without requesting a review | No unit-review passes, per-rule evidence ledgers, or final coverage reconciliation; the normal concise completion response reports changes, relevant checks/results, and material gaps without a compliance claim. Requests for rule sources or verification details are honored. |
 | Edit multiple files under unchanged guidance | Loaded full coding guidance is reused; no automatic review workflow starts. |
+| Bootstrap a frontend, then rerun a current setup | The interview shows `1/5` through `5/5`, asks at most once per stage and never during build; the starter runs and no files change on rerun. |
+| Wire skills in an existing app | The bootstrap interview does not start and no scaffolding or installs occur. |
+| Bootstrap a backend-only repo and an Astro repo with React | UI skills are absent for backend-only; Astro with React includes Impeccable, Humanizer, Astro and both React skills. |
+| Migrate a repo using ESLint, Prettier, and Jest to `apps/` and `packages/` | Stage 3 asks what to keep, adapt, or replace. Approved moves update paths while retained tools and app behavior survive. Equivalent checks run before and after; a current rerun leaves no diff. |
 | Change a shared contract or resume after compaction | Affected checks are reconsidered; missing full rules reload and retained results are verified against current state before reuse. |
 
 Separate helper/metadata test results from these agent traces. If no fresh session was exercised,

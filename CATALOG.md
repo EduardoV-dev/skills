@@ -42,3 +42,9 @@ copy third-party files into this repository.
 | --- | --- | --- | --- |
 | NestJS Best Practices | Apply NestJS architecture and implementation practices. | [kadajett/agent-nestjs-skills](https://github.com/kadajett/agent-nestjs-skills) | `npx skills add https://github.com/kadajett/agent-nestjs-skills --skill nestjs-best-practices` |
 | Neon Postgres | Apply Neon and PostgreSQL guidance. | [neondatabase/agent-skills](https://github.com/neondatabase/agent-skills) | `npx skills add https://github.com/neondatabase/agent-skills --skill neon-postgres` |
+
+## Infrastructure
+
+| Skill/tool | Use | Source | Install |
+| --- | --- | --- | --- |
+| Terraform Style Guide | Write and review Terraform HCL using HashiCorp's conventions for formatting, naming, and file organization. | [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/terraform-style-guide) | `npx skills add https://github.com/hashicorp/agent-skills --skill terraform-style-guide` |

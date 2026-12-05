@@ -1,0 +1,63 @@
+name: CI API
+
+on:
+  pull_request:
+    branches: [staging, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  HUSKY: "0"
+
+jobs:
+  verify-api:
+    name: Verify API
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Detect API changes
+        id: changes
+        uses: ./.github/actions/detect-ci-changes
+        with:
+          paths: |
+            apps/api
+            packages/tooling
+            package.json
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
+            turbo.json
+            .github/workflows/ci-api.yml
+            .github/actions/detect-ci-changes
+      - uses: pnpm/action-setup@v6
+        if: steps.changes.outputs.affected == 'true'
+      - uses: actions/setup-node@v7
+        if: steps.changes.outputs.affected == 'true'
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        if: steps.changes.outputs.affected == 'true'
+      - name: Check formatting
+        if: steps.changes.outputs.affected == 'true'
+        run: pnpm exec turbo run format:check --filter='@repo/api...'
+      - name: Lint
+        if: steps.changes.outputs.affected == 'true'
+        run: pnpm exec turbo run lint --filter='@repo/api...'
+      - name: Check TypeScript types
+        if: steps.changes.outputs.affected == 'true'
+        run: pnpm exec turbo run typecheck --filter='@repo/api...'
+      - name: Run unit tests
+        if: steps.changes.outputs.affected == 'true'
+        run: pnpm exec turbo run test --filter='@repo/api...'
+      - name: Build
+        if: steps.changes.outputs.affected == 'true'
+        run: pnpm exec turbo run build --filter='@repo/api...'

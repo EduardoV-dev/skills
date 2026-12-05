@@ -30,9 +30,9 @@ Apply these rules when implementing or checking NestJS code. Load general/domain
 - Require runtime DTO classes for request bodies unless explicitly overridden. Validate on DTOs with
   `class-validator`; use `class-transformer` for needed transformations/nested instances. Prefer these
   alone; separate validation files/additional validators require a concrete need. Static types do not suffice.
-- Require the selected [optimistic-locking token](references/http.md#require-an-optimistic-locking-token-on-updates)
-  on updates requiring stale-edit protection, including PATCH: prefer a suitable integer version; otherwise require a timezone-qualified
-  timestamp at stored precision. Apply the backend atomic update/409 rule and document the conflict response.
+- For optimistic locking, always use an integer `version` column and require
+  [`lastKnownVersion`](references/http.md#require-an-optimistic-locking-token-on-updates) on the update DTO,
+  including for PATCH. Apply the backend atomic update/409 rule and document the conflict response.
 - Validate path parameters at the HTTP boundary using a matching built-in pipe inline in `@Param()`;
   avoid duplicate manual format checks in controllers or services. Preserve distinct domain validation
   and use custom pipes when built-ins cannot meet the contract.
@@ -50,7 +50,7 @@ Apply these rules when implementing or checking NestJS code. Load general/domain
 | Ambiguous injected dependency | Trace provider contracts before applying service naming. |
 | Module files/tests | Apply independent category counts, plural grouping, and test ownership. |
 | Body endpoint/bootstrap | Verify DTO metadata, global validation, `/api`, and OpenAPI/Scalar at `/docs`. |
-| Resource update | Verify concurrency strategy; when optimistic locking applies, verify token validation, atomic comparison, and documented HTTP 409. |
+| Resource update | Verify concurrency strategy; when optimistic locking applies, verify version validation, atomic comparison, and documented HTTP 409. |
 | Path parameters | Verify format validation uses an appropriate inline built-in pipe when available. |
 | Health endpoint | Verify actual checks, direct payload, aggregation, and 200/503 mapping. |
 

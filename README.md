@@ -4,7 +4,34 @@ A collection of reusable agent skills for code generation, review, and task-spec
 any project, plus a catalog of useful skills from other authors. Coding and review share the same
 rules: standards apply before implementation, not only when a review is requested.
 
-## Wire skills into a project
+## Bootstrap a new repository
+
+From the target directory, install the setup skill:
+
+```bash
+npx skills add EduardoV-dev/my-skills --skill ev-project-setup
+```
+
+Restart your agent and ask: **“Use ev-project-setup to bootstrap this repository.”** The skill shows
+five numbered stages: **1/5 layout**, **2/5 stack**, **3/5 tooling**,
+**4/5 confirmation**, and **5/5 build and verification**. It asks at most four times, skips known
+decisions, and repairs only missing setup on reruns.
+
+Choose a standalone TypeScript app or a Turborepo + pnpm monorepo with `apps/` and `packages/`.
+The starter includes scoped CI, project docs and backlog, applicable skills, and optional OpenSpec
+and Git hooks. UI projects get Impeccable and Humanizer; additional catalog skills follow the selected
+stack. See the [bootstrap workflow](skills/ev-project-setup/references/bootstrap.md).
+
+## Migrate an existing repository
+
+Ask: **“Use ev-project-setup to migrate this repository to the EV structure.”** The skill uses the
+same five stages, detects your current stack, and asks which tools to **keep, adapt, or replace**.
+For example, you can keep ESLint, Prettier, and Jest while moving apps into `apps/` and shared
+packages into `packages/`. Review the proposed moves and tooling changes before the skill applies
+them and compares verification results with the existing setup. See the
+[migration workflow](skills/ev-project-setup/references/migration.md).
+
+## Wire skills into an existing project
 
 1. From the target project, install the setup skill and coding core for your agent:
 
@@ -24,9 +51,9 @@ rules: standards apply before implementation, not only when a review is requeste
 3. Start a fresh session (quit and restart OpenCode). Request your normal task: matching skills must
    load before work, including coding standards before edits and relevant rules when scope changes.
 
-The block selects skills by their activation descriptions, so future installed skills can apply to
-documentation, testing, or other tasks without rewriting the loader. It does not load every skill
-body every session. Project-local skills take precedence; missing required guidance and policy
+The block loads file- and technology-scoped rules before affected edits, and workflows when the
+requested task matches their descriptions. New installed skills can apply without rewriting the
+loader. Project-local skills take precedence; missing required guidance and policy
 conflicts are surfaced before affected edits. Setup does not silently install or overwrite skills.
 
 EV skills can be used alongside third-party skills without requiring them. Applicable compatible
@@ -153,11 +180,10 @@ the ordinary envelope; `ApiResponse<T>` stays strict for ordinary endpoints.
 Choose the simplest concurrency mechanism that preserves the business invariant: standard updates for
 acceptable last-write-wins, atomic relative or conditional updates for database invariants, optimistic
 locking for stale user edits, and transactions with pessimistic locking when needed for dependent work.
-For optimistic updates, including PATCH, require a last-read token: prefer a suitable integer version,
-otherwise use `lastKnownUpdatedAt`. The database atomically matches identity, authorization scope, and
-the token; a failed match returns HTTP 409 with a refresh instruction, preserving existing access/not-found
-policy. Successful writes advance and return the exact new token. For JavaScript/PostgreSQL applications,
-`ev-postgres` covers `timestamptz(3)`, a monotonic update trigger, and transaction/locking rules. See the
+Optimistic locking always uses an integer `version` column. Protected updates, including PATCH, require
+the last-read `lastKnownVersion`. The database matches identity, authorization scope, and version in one
+write that increments and returns the persisted version. Stale versions return HTTP 409 with a refresh
+instruction, preserving existing access/not-found policy. Keep timestamps separate from locking. See the
 [optimistic-locking contract](skills/ev-api-contracts/references/optimistic-locking.md)
 and [NestJS DTO example](skills/ev-nestjs-rules/references/http.md#require-an-optimistic-locking-token-on-updates).
 

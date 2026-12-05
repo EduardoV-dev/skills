@@ -59,43 +59,44 @@ alone do not replace validation of the complete body.
 ## Require An Optimistic-Locking Token On Updates
 
 Apply the backend concurrency decision rule to resource updates. When stale-edit protection requires
-optimistic locking, apply `backend-optimistic-locking`. Prefer a suitable integer version
-column, with a required validated last-read version DTO field matching its actual database range and
-representation; do not convert large integers to unsafe JavaScript numbers. Otherwise reuse this runtime
-timestamp DTO at the narrowest shared owner, in `dtos/`, and keep its field required even for PATCH.
+optimistic locking, use an integer `version` column and require `lastKnownVersion` on the runtime DTO,
+including for PATCH. The example uses a PostgreSQL `integer` initialized at 1. Match the actual column
+range and representation; use exact decimal strings for versions outside JavaScript's safe-integer range.
 
 ```ts
 // dtos/optimistic-lock.dto.ts
 import { ApiProperty } from "@nestjs/swagger";
-import { IsDefined, IsISO8601, IsString, Matches } from "class-validator";
+import { IsDefined, IsInt, Max, Min } from "class-validator";
+
+const MAX_VERSION = 2_147_483_647;
 
 export class OptimisticLockDto {
   @ApiProperty({
-    type: String,
-    format: "date-time",
-    example: "2026-09-05T16:00:00.123Z",
+    type: "integer",
+    minimum: 1,
+    maximum: MAX_VERSION,
+    example: 3,
   })
   @IsDefined()
-  @IsString()
-  @IsISO8601({ strict: true })
-  @Matches(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/)
-  lastKnownUpdatedAt!: string;
+  @IsInt()
+  @Min(1)
+  @Max(MAX_VERSION)
+  lastKnownVersion!: number;
 }
 ```
 
 Extend or compose this DTO with the update's writable fields. Apply `PartialType` only to editable
 fields, not to `OptimisticLockDto` or the final combined DTO. Do not add `@IsOptional()` or conditional
-validation that skips the token: these can bypass its requiredness even with `@IsDefined()`.
-`@IsDefined()` preserves the required field when validation skips missing properties. This example is
-for millisecond precision; retain an exact string and appropriate validation for existing microsecond
-contracts until safely migrated. Do not pass microsecond tokens through `Date`.
+validation that skips the version: these can bypass its requiredness even with `@IsDefined()`.
+`@IsDefined()` preserves the required field when validation skips missing properties. Do not enable
+coercion that accepts values outside the documented representation.
 
 Use the [shared atomic update contract](../../ev-api-contracts/references/optimistic-locking.md).
-Separate the chosen token from writable properties before persistence. On a failed conditional
+Separate `lastKnownVersion` from writable properties before persistence. On a failed conditional
 match, raise `ConflictException` from `@nestjs/common` (or the existing mapped domain conflict) with
 "This resource was updated elsewhere. Refresh it and try again." Preserve existing access/not-found
 policy, map the error to HTTP 409 in the shared failure envelope, and document that response in OpenAPI.
-On success, return the persisted new token; never silently retry with a refreshed token.
+On success, return the persisted new version; never silently retry with a refreshed version.
 
 ## Validate Path Parameters With Pipes
 
@@ -214,8 +215,8 @@ their shape. Framework health helpers' default output must be adapted to this co
 
 - Body validation rejects invalid fields, unknown fields, and invalid nested objects/arrays, while
   accepting valid input and preserving intended transformation behavior.
-- For updates requiring optimistic locking, DTOs require the selected token even after partial-update composition; verify invalid/missing
-  tokens, exact round trips at stored precision, HTTP 409 envelopes, and one winner for concurrent updates.
+- For optimistic locking, verify the DTO rejects missing or invalid versions after PATCH composition,
+  valid versions round-trip exactly, stale versions return HTTP 409, and concurrent updates have one winner.
 - Path parameters accept valid identifiers and reject invalid formats before the controller method;
   integer pipes also deliver numbers to the service.
 - API routes use `/api` once; Scalar loads at `/docs` and documents prefixed operation paths and DTOs.
