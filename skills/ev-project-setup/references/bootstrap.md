@@ -45,15 +45,17 @@ commands, docs, workflow filenames, and unique job IDs. A standalone app still l
 ## 3/5 — Development tooling
 
 Ask in one prompt about Vite+ (format, lint, test), Commitlint with Conventional Commits, Husky +
-lint-staged, OpenSpec, and the Turborepo skill (monorepo only). Default to Vite+; if declined, use
+lint-staged, OpenSpec, the Turborepo skill (monorepo only), and applicable
+[starter package choices](dependencies.md#package-choices). Default to Vite+; if declined, use
 working framework-compatible alternatives for the same checks and list them in stage 4. Always
 include GitHub Actions CI and the docs/backlog structure.
 
 ## 4/5 — Review and confirm
 
 Show the target root, named app paths, frameworks, Prisma owner and backend Compose path when
-applicable, tooling, CI targets, and the Git plan. Show the planned external installs with their
-sources (repository or package) and shared project destinations. Include Codex Impeccable hooks for
+applicable, tooling, CI targets, and the Git plan. List exact runtime and development dependencies
+per app, including required setup and declined choices. Show the planned external installs with their
+sources (repository or package) and project destinations. Include Codex Impeccable hooks for
 UI projects unless explicitly declined, project wiring writes (`AGENTS.md` and `.gitignore`), any
 approved OpenSpec initialization, and any standalone/full stack correction. Ask once for approval,
 or reuse explicit approval of the same plan. If declined or important choices remain unresolved,
@@ -75,8 +77,9 @@ Prepare [Git](git.md) first; only start project changes once `development` is ch
    `dev` and `build` commands. Add an actual starter page or API response and a non-watch unit test.
    For persistence, follow the [database scaffold](database.md) for Prisma ownership, environment
    examples, and backend-local PostgreSQL Compose. Verify against a disposable local database only.
-3. Apply [tooling, hooks and CI](tooling.md). Create `docs/project/README.md` to record confirmed
-   layout, stack, and tooling (including what was declined) for later repairs,
+3. Apply the approved [app dependencies and configuration](dependencies.md#configure-the-starter)
+   and [tooling, hooks and CI](tooling.md). Create `docs/project/README.md` to record confirmed
+   layout, stack, tooling, and package choices by app (including what was declined) for later repairs,
    and use the [backlog guide](../assets/backlog.md) for `docs/backlog/README.md`. Create missing
    docs without inventing product stories or replacing existing docs. Link them from the root README.
    If OpenSpec is approved, use `openspec init --tools none` from the target root to create only
@@ -90,8 +93,9 @@ Prepare [Git](git.md) first; only start project changes once `development` is ch
 4. Apply [wiring](setup.md) and its helper check. In the root README document prerequisites, install,
    environment, start commands, local URLs, and checks. Run frozen install, format check, lint,
    typecheck, unit tests, and build; smoke-test each starter and stop any process started for that
-   check. Validate hooks and CI as described in the tooling reference. Report failing or unverified
-   steps and the exact commands to finish; do not call a partial scaffold runnable. Check that no
+   check. Verify [dependencies and integrations](dependencies.md#verification), hooks, and CI.
+   Report failing or unverified steps and the exact commands to finish; do not call a partial
+   scaffold runnable. Check that no
    agent-specific files changed except the approved Impeccable hook manifest.
 
 ## Skill selection during bootstrap

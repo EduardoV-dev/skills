@@ -4,7 +4,7 @@ description: "Trigger: bootstrap a repository, migrate an existing project, wire
 license: Apache-2.0
 metadata:
   author: "eduardovdev"
-  version: "1.4"
+  version: "1.5"
 ---
 
 # EV Project Setup
@@ -46,10 +46,12 @@ request. Do not run during ordinary implementation, review, or routine session s
    `apps/` and `packages/`; standalone apps and tooling live at the root. For migration, show proposed moves.
 2. **2/5 — Application stack:** Ask for the app type and stack, optional monorepo app names, and
    [Prisma ownership](references/database.md) when applicable. Preserve the detected stack on migration.
-3. **3/5 — Development tooling:** Ask once about tooling and integrations. For migration, show the
-   detected tools and ask the user to keep, adapt, or replace them.
+3. **3/5 — Development tooling:** Ask once about tooling, integrations, and
+   [starter packages](references/dependencies.md). React Compiler (React + Vite and Next.js) and
+   Scalar API docs are required for applicable new apps. For migration, show the detected tools
+   and ask the user to keep, adapt, or replace them.
 4. **4/5 — Review and confirm:** Show the resolved plan, including branch changes, paths, tooling,
-   shared skill installs and Codex design hooks for UI projects. Ask once for approval.
+   app dependencies, shared skill installs and Codex design hooks for UI projects. Ask once for approval.
 5. **5/5 — Build and verify** (new) or **5/5 — Migrate and verify** (existing): Apply the approved
    plan on `development`, wire skills, and verify the apps run. Use the wiring helper and its `--check`.
 

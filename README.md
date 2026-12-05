@@ -30,6 +30,9 @@ Restart your agent and ask: **“Use ev-project-setup to bootstrap this reposito
 five numbered stages: **1/5 layout**, **2/5 stack**, **3/5 tooling**,
 **4/5 confirmation**, and **5/5 build and verification**. It asks at most four times, skips known
 decisions, and repairs only missing setup on reruns.
+Stage 3 also offers [recommended starter packages](skills/ev-project-setup/references/dependencies.md).
+New React + Vite and Next.js apps always enable React Compiler, and new APIs always serve Scalar
+documentation at `/docs` from their OpenAPI contract.
 
 Choose a standalone TypeScript app or a Turborepo + pnpm monorepo with `apps/` and `packages/`.
 Monorepo app names default to `web-app` and `api` when applicable and can be overridden. In a
