@@ -144,9 +144,9 @@ export async function handler(event: SQSEvent): Promise<SQSBatchResponse> {
 }
 ```
 
-Enable `ReportBatchItemFailures` on the standard SQS event-source mapping through the established
-infrastructure tool. This continue-on-failure loop is not a FIFO implementation: for FIFO, stop at the
-first failure and return failed and unprocessed message IDs to preserve ordering.
+Declare `ReportBatchItemFailures` on the standard SQS event-source mapping in the project's
+infrastructure configuration. This continue-on-failure loop is not a FIFO implementation: for FIFO,
+stop at the first failure and return failed and unprocessed message IDs to preserve ordering.
 
 ## Verification Requirements And Delivery Limit
 

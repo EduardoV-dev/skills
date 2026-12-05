@@ -72,9 +72,11 @@ distribution mechanism; no particular `packages/` layout or import alias is mand
 ## Failure Contracts And Verification
 
 - Map failures to the trigger's acknowledgment/retry contract; never acknowledge failed work as success.
-  For standard Lambda/SQS partial batch responses, enable `ReportBatchItemFailures` on the event-source
-  mapping and return failed message IDs. For FIFO, stop after the first failure and report both failed
-  and unprocessed messages to preserve ordering. Other triggers use their own failure contracts.
+  For standard Lambda/SQS partial batch responses, declare `ReportBatchItemFailures` on the event-source
+  mapping in the project's infrastructure configuration and return failed message IDs from the handler.
+  Roll out mapping changes through the project's deployment process. For FIFO, stop after the first
+  failure and report both failed and unprocessed messages to preserve ordering. Other triggers use their
+  own failure contracts.
 - Log safe identifiers and failure categories without exposing message bodies, personal data, or secrets.
 - Verify that valid messages reach the business operation with parsed values, malformed/invalid messages
   produce no business effects, and processing failures map to the trigger's retry contract. For batches,

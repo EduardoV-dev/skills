@@ -2,8 +2,9 @@
 
 Apply this contract when a stale user edit must not overwrite another change; not every update needs
 optimistic locking. Always use a non-null, server-owned integer `version` column. Reuse a suitable
-column or add one; never use `updated_at` or another timestamp as the token. Initialize the version on
-creation and expose it as `version` on reads and successful updates. Require the last-read
+column or add one through the project's schema migration workflow. Never use `updated_at` or another
+timestamp as the token. Initialize the version on creation and expose it as `version` on reads and
+successful updates. Require the last-read
 `lastKnownVersion` on protected update bodies, including PATCH; validate it before mutation. Preserve
 established version field names where changing them would break clients. Creates do not require this
 precondition.
@@ -61,9 +62,11 @@ token across unrelated operations unless they genuinely belong to the same concu
 
 ## Migrate Existing Timestamp Preconditions
 
-Backfill a non-null version and make all relevant writers advance it before exposing versions to
-clients. Coordinate the API cutover with consumers: expose versions on reads first, have clients
-refresh to obtain one, and retire the legacy contract after migration. Preserve any legacy precondition
+Include a non-null version backfill in the project migration and make all relevant writers advance it
+before exposing versions to clients. Applying the migration to a live database is a separate rollout
+step that follows the project's deployment process. Coordinate the API cutover with consumers:
+expose versions on reads first, have clients refresh to obtain one, and retire the legacy contract
+after migration. Preserve any legacy precondition
 during an explicit compatibility period; a version-protected update must never fall back to a timestamp.
 
 ## Verification Scenarios

@@ -219,8 +219,16 @@ class GitWorkflowTests(unittest.TestCase):
     def test_foreign_origin_is_rejected(self):
         with self.assertRaisesRegex(RuntimeError, "Expected origin"):
             verify_source(self.repo)
-        git(self.repo, "remote", "set-url", "origin", "git@github.com:EduardoV-dev/my-skills.git")
-        verify_source(self.repo)
+
+    def test_current_and_legacy_origins_are_accepted(self):
+        for origin in (
+            "git@github.com:EduardoV-dev/skills.git",
+            "https://github.com/EduardoV-dev/skills.git",
+            "git@github.com:EduardoV-dev/my-skills.git",
+        ):
+            with self.subTest(origin=origin):
+                git(self.repo, "remote", "set-url", "origin", origin)
+                verify_source(self.repo)
 
 
 if __name__ == "__main__":

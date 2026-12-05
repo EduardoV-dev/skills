@@ -10,6 +10,10 @@ from pathlib import Path
 START = "<!-- ev-coding-standards:start -->"
 END = "<!-- ev-coding-standards:end -->"
 ORIGINS = {
+    "git@github.com:EduardoV-dev/skills.git",
+    "ssh://git@github.com/EduardoV-dev/skills.git",
+    "https://github.com/EduardoV-dev/skills.git",
+    "https://github.com/EduardoV-dev/skills",
     "git@github.com:EduardoV-dev/my-skills.git",
     "ssh://git@github.com/EduardoV-dev/my-skills.git",
     "https://github.com/EduardoV-dev/my-skills.git",
@@ -30,7 +34,7 @@ def verify_source(repo):
     if Path(git(repo, "rev-parse", "--show-toplevel")).resolve() != repo:
         raise RuntimeError(f"Not a Git root: {repo}")
     if git(repo, "remote", "get-url", "origin") not in ORIGINS:
-        raise RuntimeError("Expected origin EduardoV-dev/my-skills; no changes made")
+        raise RuntimeError("Expected origin EduardoV-dev/skills (or legacy my-skills); no changes made")
 
 
 def validate(repo):

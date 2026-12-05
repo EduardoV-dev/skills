@@ -52,12 +52,13 @@ target agent here if not known. Always include GitHub Actions CI and the docs/ba
 ## 4/5 — Review and confirm
 
 Show the target root, named app paths, frameworks, Prisma owner and backend Compose path when
-applicable, tooling, CI targets, and exact missing
-skills and installer targets. Include Codex Impeccable hooks for UI projects unless explicitly
-declined, external installs, the Git plan, and any standalone/full stack correction. Ask once for
-approval, or reuse explicit approval of the same plan. If declined or important choices remain
-unresolved, stop with the missing decision;
-do not add a round of questions, improvise an unapproved install, or run an interactive installer.
+applicable, tooling, CI targets, and the Git plan. Show the planned external installs with their
+sources (repository or package), install scope, and target agent. Include Codex Impeccable hooks for
+UI projects unless explicitly declined, project wiring writes (`AGENTS.md` and `.gitignore`), any
+approved OpenSpec initialization, and any standalone/full stack correction. Ask once for approval,
+or reuse explicit approval of the same plan. If declined or important choices remain unresolved,
+stop and report the missing decision. Do not add a round of questions, improvise an unapproved
+install, or run an interactive installer.
 
 ## 5/5 — Build and verify
 
@@ -90,8 +91,9 @@ Prepare [Git](git.md) first; only start project changes once `development` is ch
 ## Skill selection during bootstrap
 
 Use these packaged catalog entries without finding the source checkout. Combine matching rows and
-deduplicate by skill name. Reuse readable installed skills for the selected agent and report
-shadowing. Use `npx --yes skills add <source> --skill <names> --agent <agent-id> -y` from the target root
+deduplicate by skill name. Reuse readable installed skills for the selected agent, including reviewed
+copies the user preinstalled, and report shadowing. Use
+`npx --yes skills add <source> --skill <names> --agent <agent-id> -y` from the target root
 for missing entries that use Skills CLI. Check supported IDs and CLI options before running;
 provider IDs can differ between installers. Do not use global flags or install for every agent.
 Codex design hooks are the UI-specific addition below, even when using a different agent for the

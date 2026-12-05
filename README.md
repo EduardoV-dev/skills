@@ -4,6 +4,20 @@ A collection of reusable agent skills for code generation, review, and task-spec
 any project, plus a catalog of useful skills from other authors. Coding and review share the same
 rules: standards apply before implementation, not only when a review is requested.
 
+## Install from a reviewed revision
+
+For a project-scoped install, review the selected skills and their bundled files at a specific commit.
+From the target project, replace `REVIEWED_COMMIT_SHA` with the full commit hash and select only the
+skills and agent you need. For example, for OpenCode:
+
+```bash
+npx skills add EduardoV-dev/skills@REVIEWED_COMMIT_SHA --agent opencode --skill ev-project-setup
+```
+
+The pin applies to this install, not to any third-party tools or skills that a later bootstrap may
+install. Each bootstrap shows its own install plan for approval. For a project with stricter source
+requirements, preinstall reviewed copies for the target agent; bootstrap reuses available skills.
+
 ## Bootstrap a new repository
 
 From the target directory, install the setup skill:
@@ -93,8 +107,11 @@ uses coding judgment during implementation and is assessed fully during requeste
 ## Global coding standards
 
 For optional checkout-backed global OpenCode setup, use a stable local checkout of
-`EduardoV-dev/my-skills` on `main`. This is a maintenance choice, not a requirement for using skills
-installed through the Skills CLI. From the checkout root:
+`EduardoV-dev/skills` (formerly `EduardoV-dev/my-skills`) on `main`. The links point to the live
+checkout, so review incoming changes before pulling or requesting an update. The updater fetches
+the latest `main`, and its metadata/link validation runs after the pull. Use the
+[reviewed project install](#install-from-a-reviewed-revision) to stay on a specific revision.
+From the checkout root:
 
 ```bash
 git pull --ff-only origin main
