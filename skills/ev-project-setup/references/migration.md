@@ -11,13 +11,14 @@ Show the current layout and the proposed source-to-destination mapping. Ask whet
 layout or adopt the applicable EV layout: an app at the root for standalone, or `apps/` and
 `packages/` in a Turborepo + pnpm workspace. Keep unrelated paths in place. Report confirmed layout
 choices without asking again. Detect destination collisions and overlapping local changes before moves.
+Inspect the local branch plan using [Git preparation](git.md).
 
 ## 2/5 — Application stack
 
-Report detected apps, shared packages, frameworks, language, and database/ORM. Preserve them unless
-the user has requested a stack change. Ask one question only if an app boundary or requested stack
-change is unresolved. Do not treat bootstrap defaults (TypeScript, PostgreSQL, Prisma) as a request
-to convert existing source or data.
+Report detected app names, shared packages, frameworks, language, database/ORM, and Prisma owner.
+Preserve them unless the user requests a change. Ask once if an app boundary, rename, or requested
+stack change is unresolved; use the [Prisma ownership choices](database.md) for an approved move
+or addition. Do not treat bootstrap defaults as a request to convert existing source or data.
 
 ## 3/5 — Development tooling
 
@@ -37,8 +38,9 @@ Vite+. Existing CI and hooks are integrations too; reuse their checks rather tha
 
 ## 4/5 — Review and confirm
 
-Show the proposed moves, affected paths and scripts, tooling decisions, lockfile changes, and missing
-skills from the [bootstrap skill table](bootstrap.md#skill-selection-during-bootstrap). Identify
+Show the Git plan, proposed moves, affected paths and scripts, tooling decisions, lockfile changes,
+and missing skills from the [bootstrap skill table](bootstrap.md#skill-selection-during-bootstrap).
+Include the [Codex Impeccable hook setup](impeccable.md) for UI targets unless declined. Identify
 conflicts explicitly: for example, keeping npm and adopting the EV pnpm workspace are incompatible.
 If a retained tool needs path changes or a monorepo root placement exception, explain the minimum
 adaptation or narrower scope here. Record any approved exceptions in the project docs. Preserve
@@ -47,8 +49,8 @@ approve the resolved plan. If a conflict still requires a decision, stop instead
 
 ## 5/5 — Migrate and verify
 
-After confirmation, record baseline build, test, and applicable lint/type/format results before
-editing. Inspect commands before running them, and isolate outputs and services when needed. If a
+After confirmation, prepare [Git](git.md) and record baseline build, test, and applicable
+lint/type/format results before editing. Inspect commands and isolate outputs and services when needed. If a
 baseline cannot run, record why and avoid claiming equivalence. Stop before moving paths with
 unresolved conflicts or overlapping changes; keep user changes intact.
 

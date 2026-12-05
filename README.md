@@ -18,9 +18,14 @@ five numbered stages: **1/5 layout**, **2/5 stack**, **3/5 tooling**,
 decisions, and repairs only missing setup on reruns.
 
 Choose a standalone TypeScript app or a Turborepo + pnpm monorepo with `apps/` and `packages/`.
+Monorepo app names default to `web-app` and `api` when applicable and can be overridden. In a
+frontend + backend monorepo, Prisma can live in the backend or in `packages/database/`; the local
+PostgreSQL Compose file lives in the backend directory.
 The starter includes scoped CI, project docs and backlog, applicable skills, and optional OpenSpec
-and Git hooks. UI projects get Impeccable and Humanizer; additional catalog skills follow the selected
-stack. See the [bootstrap workflow](skills/ev-project-setup/references/bootstrap.md).
+and Git hooks. Setup ensures local `main` and `development` exist and applies changes on
+`development`. Repos without commits get one empty initial commit on `main`. UI projects get
+Humanizer and Impeccable with Codex design hooks enabled by default; review them in Codex `/hooks`.
+See the [bootstrap workflow](skills/ev-project-setup/references/bootstrap.md).
 
 ## Migrate an existing repository
 

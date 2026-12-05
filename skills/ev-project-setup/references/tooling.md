@@ -61,8 +61,9 @@ local composite action under `.github/actions/` to compare the PR base SHA with 
 merge commit. Fetch enough history to resolve the base (full history is the safe default). Scope
 change detection to the app, its actual transitive workspace dependencies (including tooling or
 database when consumed), shared root inputs such as lockfile, workspace and Turbo config, and the
-relevant workflow and composite action. Use the app's real paths, not ERP example names. Treat a
-bad Git comparison as failure, not unaffected; e.g. `git diff --quiet` exit 1 means changes and a
+relevant workflow and composite action. Use the chosen app name and actual paths. Include
+`packages/database/` only for apps that depend on it, directly or transitively. Treat a bad Git
+comparison as failure, not unaffected; e.g. `git diff --quiet` exit 1 means changes and a
 higher code is an error. Use argument arrays and literal pathspecs rather than shell interpolation
 of GitHub inputs. For standalone, use its actual root source and verification input paths.
 

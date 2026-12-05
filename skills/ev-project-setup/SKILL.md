@@ -4,7 +4,7 @@ description: "Trigger: bootstrap a repository, migrate an existing project, wire
 license: Apache-2.0
 metadata:
   author: "eduardovdev"
-  version: "1.2"
+  version: "1.4"
 ---
 
 # EV Project Setup
@@ -20,8 +20,9 @@ request. Do not run during ordinary implementation, review, or routine session s
   never silently migrate layout or replace configs. A current setup leaves no diff on rerun.
 - Bootstrap and migration have exactly five visible numbered stages and at most four prompts.
   Ask one stage at a time and wait; report known choices without asking again. Stage 5 never prompts.
-- In plan mode inspect and plan only. Use the stage 4 confirmation for all proposed installs and
-  writes. Keep work in the current agent thread; no global installs, commits, or publication.
+- In plan mode inspect and plan only. Use the stage 4 confirmation for installs, writes, and the
+  [Git plan](references/git.md). Leave project changes uncommitted on `development`; only the
+  empty root commit for a repo without history is allowed. Do not publish or install globally.
 
 ## Decision Gates
 
@@ -37,14 +38,14 @@ request. Do not run during ordinary implementation, review, or routine session s
 
 1. **1/5 — Repository layout:** Confirm monorepo or standalone. Monorepos use Turborepo + pnpm with
    `apps/` and `packages/`; standalone apps and tooling live at the root. For migration, show proposed moves.
-2. **2/5 — Application stack:** Ask for the app type and stack for a new TypeScript project. For migration,
-   report the detected stack and preserve it unless a change was requested.
+2. **2/5 — Application stack:** Ask for the app type and stack, optional monorepo app names, and
+   [Prisma ownership](references/database.md) when applicable. Preserve the detected stack on migration.
 3. **3/5 — Development tooling:** Ask once about tooling and integrations. For migration, show the
    detected tools and ask the user to keep, adapt, or replace them.
-4. **4/5 — Review and confirm:** Show the resolved plan, including catalog skills, paths, tooling
-   decisions, and conflicts. Ask once for approval.
+4. **4/5 — Review and confirm:** Show the resolved plan, including branch changes, paths, tooling,
+   catalog skills and Codex design hooks for UI projects. Ask once for approval.
 5. **5/5 — Build and verify** (new) or **5/5 — Migrate and verify** (existing): Apply the approved
-   plan, wire skills, and verify the apps run. Use the wiring helper and its `--check`.
+   plan on `development`, wire skills, and verify the apps run. Use the wiring helper and its `--check`.
 
 ## Output Contract
 
@@ -57,6 +58,7 @@ Distinguish fresh-session behavior from file checks; restart the agent to reload
 
 - [Bootstrap stages and catalog installs](references/bootstrap.md)
 - [Migrate an existing project](references/migration.md)
+- [Prepare local Git branches](references/git.md)
 - [Project wiring and behavioral checks](references/setup.md)
 - [Managed project instructions](assets/project-instructions.md)
 - [Project wiring helper](assets/setup_project.py)

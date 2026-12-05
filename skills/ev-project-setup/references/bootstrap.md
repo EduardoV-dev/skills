@@ -10,6 +10,8 @@ choices. Do not treat a missing tool, skill, or lockfile as permission to redesi
 
 ## 1/5 — Repository layout
 
+Inspect the local branch plan using [Git preparation](git.md).
+
 Ask **monorepo or standalone?** Use Turborepo + pnpm workspaces for monorepos: private root
 manifest, `pnpm-workspace.yaml` selecting `apps/*` and `packages/*`, one root lockfile, application
 entry points under `apps/`, and shared packages under `packages/`. Declare actual workspace
@@ -18,7 +20,10 @@ with the app and tooling at the root and no workspace or Turbo configuration.
 
 ## 2/5 — Application stack
 
-Ask in one prompt for app type, names and framework choices, and whether it needs persistence.
+Ask in one prompt for app type, framework choices, and persistence. In the same prompt, offer
+monorepo app name overrides and, for a frontend + separate backend monorepo using Prisma, the
+two [Prisma ownership options](database.md). Present these choices conditionally so users can
+answer them together. Reuse supplied choices.
 Recommend a monorepo for separate web/API apps and keep a single app (including static Astro or
 integrated Next.js) standalone when appropriate. Respect the layout decision; if a standalone
 choice conflicts with a separate web/API design, show the correction in stage 4 instead of asking
@@ -31,9 +36,11 @@ the same question again. Skip frontend/backend choices that do not apply.
 | Backend | Express.js, NestJS, or Hono for a separate API; a framework's own server for a single integrated app |
 | Database | None or PostgreSQL + Prisma (default when persistence is needed); use Neon only when selected |
 
-Always generate TypeScript with strict type checking. Preserve project-provided names or recommend
-`web-app` and `api` for unnamed separate apps. Use a consistent lowercase slug for workspace folders,
-workflow names, and job ID suffixes. Validate names before using them in commands or paths.
+Always generate TypeScript with strict type checking. Default to `apps/web-app` for a frontend
+and `apps/api` for a separate backend. Let the user override either folder name independently.
+Accept unique single-segment lowercase slugs (`[a-z0-9]+(?:-[a-z0-9]+)*`), checking for workspace
+name and destination collisions before using them. Use the chosen names in workspace manifests,
+commands, docs, workflow filenames, and unique job IDs. A standalone app still lives at the root.
 
 ## 3/5 — Development tooling
 
@@ -44,15 +51,18 @@ target agent here if not known. Always include GitHub Actions CI and the docs/ba
 
 ## 4/5 — Review and confirm
 
-Show the target root, app boundaries, frameworks, database, tooling, CI targets, and exact missing
-skills and installer targets. Include external installs, local Git initialization if needed, and any
-standalone/full stack correction. Ask once for approval of the plan. Reuse an explicit approval of
-the same plan. If declined or important choices remain unresolved, stop with the missing decision;
+Show the target root, named app paths, frameworks, Prisma owner and backend Compose path when
+applicable, tooling, CI targets, and exact missing
+skills and installer targets. Include Codex Impeccable hooks for UI projects unless explicitly
+declined, external installs, the Git plan, and any standalone/full stack correction. Ask once for
+approval, or reuse explicit approval of the same plan. If declined or important choices remain
+unresolved, stop with the missing decision;
 do not add a round of questions, improvise an unapproved install, or run an interactive installer.
 
 ## 5/5 — Build and verify
 
 Follow this execution checklist without presenting it as additional numbered interview stages.
+Prepare [Git](git.md) first; only start project changes once `development` is checked out.
 
 1. Resolve existing skills; install missing approved skills in the target's scope using the table
    below. Load full EV core and applicable domain/technology rules before affected scaffolding.
@@ -61,9 +71,8 @@ Follow this execution checklist without presenting it as additional numbered int
    flags against official docs, disable nested Git and package installs for monorepo apps, remove
    conflicting starter tooling, and produce a single reproducible lockfile. Keep framework-native
    `dev` and `build` commands. Add an actual starter page or API response and a non-watch unit test.
-   For persistence, configure Prisma schema, client generation and local migration instructions;
-   keep credentials server-only and document placeholders in `.env.example`. Verify only against
-   a disposable local database; never reset or migrate a shared or production database during setup.
+   For persistence, follow the [database scaffold](database.md) for Prisma ownership, environment
+   examples, and backend-local PostgreSQL Compose. Verify against a disposable local database only.
 3. Apply [tooling, hooks and CI](tooling.md). Create `docs/project/README.md` to record confirmed
    layout, stack, tooling (including what was declined), and selected agent for later repairs,
    and use the [backlog guide](../assets/backlog.md) for `docs/backlog/README.md`. Create missing
@@ -85,6 +94,8 @@ deduplicate by skill name. Reuse readable installed skills for the selected agen
 shadowing. Use `npx --yes skills add <source> --skill <names> --agent <agent-id> -y` from the target root
 for missing entries that use Skills CLI. Check supported IDs and CLI options before running;
 provider IDs can differ between installers. Do not use global flags or install for every agent.
+Codex design hooks are the UI-specific addition below, even when using a different agent for the
+rest of the project skills.
 
 | Applies when | Skill(s) | Catalog source / installer |
 | --- | --- | --- |
@@ -92,7 +103,7 @@ provider IDs can differ between installers. Do not use global flags or install f
 | React, Next.js, NestJS, first-party JSON API, or PostgreSQL | Matching `ev-react-rules`, `ev-nextjs-rules`, `ev-nestjs-rules`, `ev-api-contracts`, or `ev-postgres` | `EduardoV-dev/my-skills` |
 | Monorepo and selected in stage 3 | `turborepo` | `vercel/turborepo` |
 | UI (including static sites) | `humanizer` | `blader/humanizer` |
-| UI (including static sites) | Impeccable | `npx --yes impeccable install -y --providers=<provider-id> --scope=project --no-hooks` |
+| UI (including static sites) | Impeccable and [Codex design hooks](impeccable.md) | `npx --yes impeccable install -y --providers=codex --scope=project` |
 | Astro | `astro` | `withastro/agent-skills` |
 | React usage, including Next.js or Astro with React | `vercel-react-best-practices`, `vercel-composition-patterns` | `vercel-labs/agent-skills` |
 | NestJS | `nestjs-best-practices` | `kadajett/agent-nestjs-skills` |
@@ -100,4 +111,4 @@ provider IDs can differ between installers. Do not use global flags or install f
 
 Verify the resulting skill files resolve for the selected agent; a new session may be needed for
 discovery. During bootstrap read applicable installed bodies and references from their resolved
-paths if necessary. Do not start optional third-party interviews or install their extra hooks.
+paths if necessary. Do not start optional third-party interviews or install other extra hooks.

@@ -76,6 +76,9 @@ checks; do not change real application behavior just to test activation.
 | Bootstrap a frontend, then rerun a current setup | The interview shows `1/5` through `5/5`, asks at most once per stage and never during build; the starter runs and no files change on rerun. |
 | Wire skills in an existing app | The bootstrap interview does not start and no scaffolding or installs occur. |
 | Bootstrap a backend-only repo and an Astro repo with React | UI skills are absent for backend-only; Astro with React includes Impeccable, Humanizer, Astro and both React skills. |
+| Bootstrap a fresh target and rerun | The initial commit on `main` has an empty tree; both local branches exist, and project changes remain uncommitted on `development` without a second commit on rerun. |
+| Bootstrap or repair a UI project | Codex gets Impeccable's edit and turn-completion hooks by default, regardless of the active agent. Explicit opt-outs persist and Codex still requires trust. |
+| Bootstrap a PostgreSQL monorepo with default or custom app names | Chosen names reach docs, workspace scripts, and CI. Both Prisma ownership options keep migrations with their owner; `compose.yml` stays with the backend. A database package edit triggers CI for its consumers. |
 | Migrate a repo using ESLint, Prettier, and Jest to `apps/` and `packages/` | Stage 3 asks what to keep, adapt, or replace. Approved moves update paths while retained tools and app behavior survive. Equivalent checks run before and after; a current rerun leaves no diff. |
 | Change a shared contract or resume after compaction | Affected checks are reconsidered; missing full rules reload and retained results are verified against current state before reuse. |
 
