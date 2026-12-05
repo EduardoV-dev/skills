@@ -1,10 +1,10 @@
 ---
 name: ev-project-setup
-description: "Trigger: bootstrap a repository, migrate an existing project, wire or refresh skills. Build a starter or adopt the EV layout and tooling."
+description: "Trigger: bootstrap a repository, migrate an existing project, or wire installed skills. Build a starter or adopt the EV layout and tooling."
 license: Apache-2.0
 metadata:
   author: "eduardovdev"
-  version: "1.5"
+  version: "1.6"
 ---
 
 # EV Project Setup
@@ -18,17 +18,19 @@ request. Do not run during ordinary implementation, review, or routine session s
 
 - Use the explicit target root. Preserve existing apps, choices, instructions, and unrelated changes;
   never silently migrate layout or replace configs. A current setup leaves no diff on rerun.
-- Keep project instructions in `AGENTS.md`. Reuse shared skills from project `.agents/skills/` and
-  `~/.agents/skills/`; install missing approved skills only in the project's `.agents/skills/`.
-  Do not generate agent-specific files, including `.opencode/`, `.claude/`, `CLAUDE.md`, and
-  `.codex/`. Leave existing agent-specific files untouched. The only exception is `.codex/hooks.json`
-  for [Impeccable's design hooks](references/impeccable.md). This applies to starters and installers
-  as well as direct edits.
+- Reuse installed skills from project `.agents/skills/` and `~/.agents/skills/`. Never fetch,
+  install, update, or generate skills as part of setup. Load optional third-party skills only if
+  the user confirms the resolved copies are reviewed. Report missing or unreviewed optional skills
+  and continue without them; missing required EV guidance blocks affected work.
+- Keep project instructions in the target root's `AGENTS.md`. Do not create or change agent-specific
+  files, including `.opencode/`, `.claude/`, `CLAUDE.md`, and `.codex/`, directly or through a tool.
+  Codex design hooks are installed separately by the user.
 - Bootstrap and migration have exactly five visible numbered stages and at most four prompts.
   Ask one stage at a time and wait; report known choices without asking again. Stage 5 never prompts.
-- In plan mode inspect and plan only. Use the stage 4 confirmation for installs, writes, and the
-  [Git plan](references/git.md). Leave project changes uncommitted on `development`; only the
-  empty root commit for a repo without history is allowed. Do not publish or install globally.
+- In plan mode inspect and plan only. Use the stage 4 confirmation for app and tooling dependencies,
+  project writes, and the [Git plan](references/git.md). Leave project changes uncommitted on
+  `development`; only the empty root commit for a repo without history is allowed. Do not publish or
+  install globally.
 
 ## Decision Gates
 
@@ -37,7 +39,7 @@ request. Do not run during ordinary implementation, review, or routine session s
 | New project | Follow [bootstrap](references/bootstrap.md) to build and verify the chosen starter. |
 | Existing project asked to adopt the EV structure | Follow [migration](references/migration.md). Keep detected tooling by default; ask what to keep, adapt, or replace. |
 | Repair requested | Inspect first; reuse known choices and their stage numbers. Fill only confirmed gaps. |
-| Wire or refresh installed skills only | Follow [wiring](references/setup.md); skip the interview, installs, and scaffolding. |
+| Wire or refresh installed skills only | Follow [wiring](references/setup.md); skip the interview and scaffolding. |
 | Conflict, missing required guidance, or unsupported installer | Preserve existing files; report the exact blocker or coverage gap. |
 
 ## Execution Steps
@@ -50,8 +52,9 @@ request. Do not run during ordinary implementation, review, or routine session s
    [starter packages](references/dependencies.md). React Compiler (React + Vite and Next.js) and
    Scalar API docs are required for applicable new apps. For migration, show the detected tools
    and ask the user to keep, adapt, or replace them.
-4. **4/5 — Review and confirm:** Show the resolved plan, including branch changes, paths, tooling,
-   app dependencies, shared skill installs and Codex design hooks for UI projects. Ask once for approval.
+4. **4/5 — Review and confirm:** Show branch changes, app and tooling dependencies, exact project
+   wiring paths, and the resolved skill paths and gaps. Ask once for approval of the plan and
+   confirmation of any reviewed optional skills to use.
 5. **5/5 — Build and verify** (new) or **5/5 — Migrate and verify** (existing): Apply the approved
    plan on `development`, wire skills, and verify the apps run. Use the wiring helper and its `--check`.
 
@@ -64,7 +67,7 @@ Distinguish fresh-session behavior from file checks; restart the agent to reload
 
 ## References
 
-- [Bootstrap stages and catalog installs](references/bootstrap.md)
+- [Bootstrap stages and installed skill selection](references/bootstrap.md)
 - [Migrate an existing project](references/migration.md)
 - [Prepare local Git branches](references/git.md)
 - [Project wiring and behavioral checks](references/setup.md)

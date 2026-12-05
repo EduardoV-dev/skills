@@ -38,11 +38,11 @@ Vite+. Existing CI and hooks are integrations too; reuse their checks rather tha
 
 ## 4/5 — Review and confirm
 
-Show the Git plan, proposed moves, affected paths and scripts, tooling decisions, lockfile changes,
-and missing skills from the [bootstrap skill table](bootstrap.md#skill-selection-during-bootstrap).
-Use the same shared skill destinations and project wiring writes as in the [bootstrap plan](bootstrap.md).
-Include the [Codex Impeccable hook setup](impeccable.md) for UI targets unless declined. Identify
-conflicts explicitly: for example, keeping npm and adopting the EV pnpm workspace are incompatible.
+Show the Git plan, proposed moves, affected paths and scripts, tooling decisions, and lockfile changes.
+Apply [bootstrap skill selection](bootstrap.md#skill-selection-during-bootstrap) to affected work.
+Show resolved skill paths, missing coverage, and the exact paths for `AGENTS.md` and `.gitignore`.
+If optional copies resolved, confirm in the approval prompt which ones the user has reviewed and wants to use.
+Identify conflicts explicitly: for example, keeping npm and adopting the EV pnpm workspace are incompatible.
 If a retained tool needs path changes or a monorepo root placement exception, explain the minimum
 adaptation or narrower scope here. Record any approved exceptions in the project docs. Preserve
 existing CI status names unless the plan includes coordinating required-check changes. Ask once to
@@ -50,10 +50,11 @@ approve the resolved plan. If a conflict still requires a decision, stop instead
 
 ## 5/5 — Migrate and verify
 
-After confirmation, prepare [Git](git.md) and record baseline build, test, and applicable
-lint/type/format results before editing. Inspect commands and isolate outputs and services when needed. If a
-baseline cannot run, record why and avoid claiming equivalence. Stop before moving paths with
-unresolved conflicts or overlapping changes; keep user changes intact.
+After confirmation, check that required and selected skill paths still resolve. Load applicable EV
+guidance and only unchanged, confirmed optional copies before writing. Prepare [Git](git.md) and record
+baseline build, test, and applicable lint/type/format results before editing. Inspect commands and
+isolate outputs and services when needed. If a baseline cannot run, record why and avoid claiming
+equivalence. Stop before moving paths with unresolved conflicts or overlapping changes; keep user changes intact.
 
 Apply the approved moves in place. Update affected workspace manifests, imports and aliases,
 framework paths, environment file locations, scripts, hooks, CI, and deployment references. Preserve
@@ -62,9 +63,9 @@ With an approved package-manager switch, verify a frozen install using the new l
 removing the old one. Reuse retained verification commands in the new layout; follow the
 [tooling reference](tooling.md) for approved additions or adaptations.
 
-Add missing project/backlog docs and merge setup decisions into existing docs. For approved OpenSpec
-and skills, follow [bootstrap integration guidance](bootstrap.md) without rerunning a starter
+Add missing project/backlog docs and merge setup decisions into existing docs. For approved OpenSpec,
+follow [bootstrap integration guidance](bootstrap.md) without rerunning a starter
 generator. Apply [wiring](setup.md) and its helper check. Rerun equivalent checks and smoke-test the
 moved apps; report regressions separately from baseline failures. On a rerun, compare the current
 setup with recorded choices first. If the plan is satisfied, report it as current without prompting,
-editing, or reinstalling.
+or editing.

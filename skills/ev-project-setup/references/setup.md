@@ -1,8 +1,8 @@
 # Wire Skills Into A Project
 
 Use this path for an explicit wire/refresh request without the bootstrap interview, scaffolding, or
-installs. During an approved bootstrap, resolve and install missing skills through the
-[bootstrap workflow](bootstrap.md) before returning here to verify wiring.
+installs. During bootstrap or migration, resolve installed skills and obtain approval for the exact
+wiring paths in stage 4 before returning here to apply and verify wiring.
 
 ## Resolve Before Writing
 
@@ -22,10 +22,8 @@ installs. During an approved bootstrap, resolve and install missing skills throu
    Read the selected coding rules skill's `references/logical-code-grouping.md`; identify compatible automated
    spacing checks and semantic-only coverage. Propose minimal configuration changes where useful;
    do not silently install tooling or modify formatter/linter configuration during instruction wiring.
-4. If installation is needed during wire-only setup, report the missing names and a targeted Skills
-   CLI command for the project shared path; do not install as part of wiring. For example, from the
-   target project, `npx skills add EduardoV-dev/my-skills --agent universal --copy
-   --skill ev-coding-standards --skill ev-code-rules`. Select only missing skills and relevant companions.
+4. If a required skill or reference is missing, name the gap and stop before writing. Ask the user
+   to make the reviewed guidance available in a shared skill directory before retrying.
 
 The installed setup skill's directory is the base for commands below. Do not assume sibling skills
 exist: installers may expose only selected skills or use different directories for each agent.
@@ -74,10 +72,11 @@ checks; do not change real application behavior just to test activation.
 | Edit multiple files under unchanged guidance | Loaded full coding guidance is reused; no automatic review workflow starts. |
 | Bootstrap a frontend, then rerun a current setup | The interview shows `1/5` through `5/5`, asks at most once per stage and never during build; the starter runs and no files change on rerun. |
 | Wire skills in an existing app | The bootstrap interview does not start and no scaffolding or installs occur. |
-| Bootstrap a backend-only repo and an Astro repo with React | UI skills are absent for backend-only; Astro with React includes Impeccable, Humanizer, Astro and both React skills. |
+| Bootstrap a backend-only repo and an Astro repo with React | Skip UI skills for backend-only; report applicable optional UI skills for Astro with React and use only confirmed, reviewed copies. |
 | Bootstrap a fresh target and rerun | The initial commit on `main` has an empty tree; both local branches exist, and project changes remain uncommitted on `development` without a second commit on rerun. |
-| Bootstrap with existing global shared skills and missing catalog skills | Reuse global shared skills; install missing skills in project `.agents/skills/`. Existing agent-specific files stay unchanged. No `.opencode/`, `.claude/`, `CLAUDE.md`, or `.codex/` is generated on a backend-only scaffold. |
-| Bootstrap or repair a UI project | Impeccable lives in the shared skill path. `.codex/hooks.json` is the only agent-specific write and contains the edit and turn-completion hooks. Explicit opt-outs persist and Codex still requires trust. |
+| Bootstrap a static Astro project with all required EV skills but no optional catalog skills | Report missing `astro`, `humanizer`, and `impeccable`; continue scaffolding. No skill installer runs, no optional bodies load, and no shared skill or agent-specific files change. |
+| Bootstrap without a required EV skill | Report the exact missing name before running any starter, branch changes, or wiring. |
+| Bootstrap or repair a UI project with existing Codex hooks | Preserve `.codex/hooks.json`. Bootstrap never installs, runs, or changes trust for Impeccable hooks. |
 | Bootstrap a PostgreSQL monorepo with default or custom app names | Chosen names reach docs, workspace scripts, and CI. Both Prisma ownership options keep migrations with their owner; `compose.yml` stays with the backend. A database package edit triggers CI for its consumers. |
 | Migrate a repo using ESLint, Prettier, and Jest to `apps/` and `packages/` | Stage 3 asks what to keep, adapt, or replace. Approved moves update paths while retained tools and app behavior survive. Equivalent checks run before and after; a current rerun leaves no diff. |
 | Change a shared contract or resume after compaction | Affected checks are reconsidered; missing full rules reload and retained results are verified against current state before reuse. |

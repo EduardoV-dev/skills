@@ -53,24 +53,23 @@ include GitHub Actions CI and the docs/backlog structure.
 ## 4/5 — Review and confirm
 
 Show the target root, named app paths, frameworks, Prisma owner and backend Compose path when
-applicable, tooling, CI targets, and the Git plan. List exact runtime and development dependencies
-per app, including required setup and declined choices. Show the planned external installs with their
-sources (repository or package) and project destinations. Include Codex Impeccable hooks for
-UI projects unless explicitly declined, project wiring writes (`AGENTS.md` and `.gitignore`), any
-approved OpenSpec initialization, and any standalone/full stack correction. Ask once for approval,
-or reuse explicit approval of the same plan. If declined or important choices remain unresolved,
-stop and report the missing decision. Do not add a round of questions, improvise an unapproved
-install, or run an interactive installer.
+applicable, tooling, CI targets, and the Git plan. List exact runtime and development dependency
+sources and project destinations. List the resolved skill paths and gaps from [skill selection](#skill-selection-during-bootstrap).
+Name the exact project wiring paths (`<target>/AGENTS.md` and `<target>/.gitignore`), any approved
+OpenSpec initialization, and any standalone/full stack correction. Ask once for approval and, if
+optional copies resolved, ask in the same prompt which copies the user has reviewed and wants to use.
+Reuse explicit approval of the same plan. If declined or important choices remain unresolved, stop
+and report the missing decision. An unconfirmed optional skill is skipped, not a blocker. Do not
+add a round of questions or improvise an unapproved dependency install.
 
 ## 5/5 — Build and verify
 
 Follow this execution checklist without presenting it as additional numbered interview stages.
-Prepare [Git](git.md) first; only start project changes once `development` is checked out.
 
-1. Resolve existing shared skills; install missing approved skills using the table below. Load full
-   EV core and applicable domain/technology rules before affected scaffolding. Before running a
-   starter or installer, confirm its write destinations stay within the target and respect the
-   [shared-path rule](../SKILL.md#hard-rules). Skip unsupported integrations and report the gap.
+1. Confirm the selected skill paths still resolve and load required EV guidance before writing.
+   Skip optional skills if their resolved copies changed or were not confirmed as reviewed. Prepare [Git](git.md)
+   before changing project files; apply changes on `development`. Check that any starter or tooling
+   command writes within the target and does not create skills or agent-specific files.
 2. Use official TypeScript starters or minimal framework-native equivalents. Verify version-specific
    flags against official docs, disable nested Git and package installs for monorepo apps, remove
    conflicting starter tooling, and produce a single reproducible lockfile. Keep framework-native
@@ -82,43 +81,36 @@ Prepare [Git](git.md) first; only start project changes once `development` is ch
    layout, stack, tooling, and package choices by app (including what was declined) for later repairs,
    and use the [backlog guide](../assets/backlog.md) for `docs/backlog/README.md`. Create missing
    docs without inventing product stories or replacing existing docs. Link them from the root README.
-   If OpenSpec is approved, use `openspec init --tools none` from the target root to create only
-   `openspec/` when the shared workflow skills already exist. If they are missing, use
-   `openspec init --tools agents` only if that version can install into the project's
-   `.agents/skills/` without replacing installed skills. Pass `--scope project` where supported;
-   otherwise verify output paths in a disposable directory. If shared installation is unsupported,
-   use `--tools none` and report missing workflow coverage. If the CLI is unavailable, use
-   `@fission-ai/openspec` via a project-safe one-off runner or report the gap. Preserve existing
-   `openspec/`; never force reinitialize.
+   For approved OpenSpec initialization, use the already available CLI from the target root with
+   `openspec init --tools none` only if the installed version supports creating `openspec/` without
+   generating skills or agent-specific files. Preserve existing `openspec/`. If the CLI or supported
+   mode is unavailable, report the gap. Report missing OpenSpec workflow skills separately.
 4. Apply [wiring](setup.md) and its helper check. In the root README document prerequisites, install,
    environment, start commands, local URLs, and checks. Run frozen install, format check, lint,
    typecheck, unit tests, and build; smoke-test each starter and stop any process started for that
    check. Verify [dependencies and integrations](dependencies.md#verification), hooks, and CI.
-   Report failing or unverified steps and the exact commands to finish; do not call a partial
-   scaffold runnable. Check that no
-   agent-specific files changed except the approved Impeccable hook manifest.
+   Report failing or unverified steps and the exact verification commands to finish; do not call a
+   partial scaffold runnable. Check that no skill or agent-specific files changed.
 
 ## Skill selection during bootstrap
 
-Use these packaged catalog entries without finding the source checkout. Combine matching rows and
-deduplicate by skill name. Reuse readable project `.agents/skills/` and `~/.agents/skills/` copies,
-including reviewed copies the user preinstalled. Prefer the project copy and report shadowing.
-Use `npx --yes skills add <source> --skill <names> --agent universal --copy -y` from the target root
-only for missing entries that use Skills CLI. Do not overwrite existing skill directories or fall
-back to per-agent or global installs. If the CLI does not support `universal`, report the gap.
+Resolve matching names from shared project `.agents/skills/` and `~/.agents/skills/`; prefer the
+project copy and report shadowing. Report missing required names or references before affected work.
+Load full EV rules from the resolved paths. For optional skills, show the exact path in stage 4 and
+load the body only after the user confirms that copy was reviewed and wants to use it. Report missing
+or unreviewed optional skills and continue with EV rules and framework docs. Do not fetch a source
+checkout, run a skill installer, or launch an optional skill's interview, installer, or hooks.
 
-| Applies when | Skill(s) | Catalog source / installer |
+| Applies when | Skill(s) | Role |
 | --- | --- | --- |
-| All bootstraps | `ev-coding-standards`, `ev-code-rules`, `ev-typescript-rules` | `EduardoV-dev/my-skills` |
-| React, Next.js, NestJS, first-party JSON API, or PostgreSQL | Matching `ev-react-rules`, `ev-nextjs-rules`, `ev-nestjs-rules`, `ev-api-contracts`, or `ev-postgres` | `EduardoV-dev/my-skills` |
-| Monorepo and selected in stage 3 | `turborepo` | `vercel/turborepo` |
-| UI (including static sites) | `humanizer` | `blader/humanizer` |
-| UI (including static sites) | Impeccable and Codex design hooks | [Shared Impeccable install and hook exception](impeccable.md) |
-| Astro | `astro` | `withastro/agent-skills` |
-| React usage, including Next.js or Astro with React | `vercel-react-best-practices`, `vercel-composition-patterns` | `vercel-labs/agent-skills` |
-| NestJS | `nestjs-best-practices` | `kadajett/agent-nestjs-skills` |
-| Neon selected (not plain PostgreSQL) | `neon-postgres` | `neondatabase/agent-skills` |
+| All bootstraps | `ev-coding-standards`, `ev-code-rules`, `ev-typescript-rules` | Required |
+| React, Next.js, NestJS, first-party JSON API, or PostgreSQL | Matching `ev-react-rules`, `ev-nextjs-rules`, `ev-nestjs-rules`, `ev-api-contracts`, or `ev-postgres` | Required for affected implementation |
+| Monorepo and selected in stage 3 | `turborepo` | Optional |
+| UI (including static sites) | `humanizer`, `impeccable` | Optional |
+| Astro | `astro` | Optional |
+| React usage, including Next.js or Astro with React | `vercel-react-best-practices`, `vercel-composition-patterns` | Optional |
+| NestJS | `nestjs-best-practices` | Optional |
+| Neon selected (not plain PostgreSQL) | `neon-postgres` | Optional |
 
-Verify the resulting skills resolve from shared paths. A new session may be needed for discovery;
-report agents that cannot read the shared paths. Read applicable installed bodies and references
-from their resolved paths. Do not start optional third-party interviews or install other extra hooks.
+Report agents that cannot read the resolved shared paths. A new session may be needed after a user
+installs or reviews a different copy.

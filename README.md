@@ -14,19 +14,21 @@ skills and agent you need. For example, for OpenCode:
 npx skills add EduardoV-dev/skills@REVIEWED_COMMIT_SHA --agent opencode --skill ev-project-setup
 ```
 
-The pin applies to this install, not to any third-party tools or skills that a later bootstrap may
-install. Each bootstrap shows its own install plan for approval. For a project with stricter source
-requirements, preinstall reviewed copies for the target agent; bootstrap reuses available skills.
+Bootstrap reuses installed skills and shows its app and tooling dependency plan for approval.
+If `npx skills update` flags `ev-project-setup`, decline the update pending review. The warning is
+published by skills.sh; source changes need to be published and re-audited before the rating can change.
 
 ## Bootstrap a new repository
 
-From the target directory, install the setup skill:
+From the target directory, install the setup and required EV skills at a reviewed commit:
 
 ```bash
-npx skills add EduardoV-dev/my-skills --agent universal --copy --skill ev-project-setup
+npx skills add EduardoV-dev/skills@REVIEWED_COMMIT_SHA --agent universal --copy \
+  --skill ev-project-setup --skill ev-coding-standards --skill ev-code-rules --skill ev-typescript-rules
 ```
 
-Restart your agent and ask: **“Use ev-project-setup to bootstrap this repository.”** The skill shows
+Add the [EV companions](#install-coding-rule-skills) that apply to the planned stack. Restart your
+agent and ask: **“Use ev-project-setup to bootstrap this repository.”** The skill shows
 five numbered stages: **1/5 layout**, **2/5 stack**, **3/5 tooling**,
 **4/5 confirmation**, and **5/5 build and verification**. It asks at most four times, skips known
 decisions, and repairs only missing setup on reruns.
@@ -38,13 +40,12 @@ Choose a standalone TypeScript app or a Turborepo + pnpm monorepo with `apps/` a
 Monorepo app names default to `web-app` and `api` when applicable and can be overridden. In a
 frontend + backend monorepo, Prisma can live in the backend or in `packages/database/`; the local
 PostgreSQL Compose file lives in the backend directory.
-The starter includes scoped CI, project docs and backlog, applicable skills, and optional OpenSpec
-and Git hooks. Setup ensures local `main` and `development` exist and applies changes on
-`development`. Repos without commits get one empty initial commit on `main`. UI projects get
-Humanizer and Impeccable with Codex design hooks enabled by default; review them in Codex `/hooks`.
-Scaffolding reuses shared skills from `~/.agents/skills/` and installs missing skills into the
-project's `.agents/skills/`. `AGENTS.md` holds shared guidance; `.codex/hooks.json` for Impeccable
-is the only agent-specific file scaffolding writes.
+The starter includes scoped CI, project docs and backlog, and optional OpenSpec and Git hooks.
+Setup ensures local `main` and `development` exist and applies changes on `development`. Repos
+without commits get one empty initial commit on `main`. Setup reuses shared skills and reports
+missing optional skills without blocking the scaffold. Use the [manual catalog](CATALOG.md) for
+optional skills and [Codex design hooks](CATALOG.md#impeccable-design-hooks). Stage 4 shows the exact
+project paths for `AGENTS.md` and `.gitignore` before writing.
 See the [bootstrap workflow](skills/ev-project-setup/references/bootstrap.md).
 
 ## Migrate an existing repository
@@ -61,7 +62,7 @@ them and compares verification results with the existing setup. See the
 1. From the target project, install the setup skill and coding core in the shared skill path:
 
    ```bash
-   npx skills add EduardoV-dev/my-skills --agent universal --copy \
+   npx skills add EduardoV-dev/skills@REVIEWED_COMMIT_SHA --agent universal --copy \
      --skill ev-project-setup \
      --skill ev-coding-standards \
      --skill ev-code-rules
@@ -217,10 +218,10 @@ and [NestJS DTO example](skills/ev-nestjs-rules/references/http.md#require-an-op
 
 ## Install coding rule skills
 
-After publishing this repository on GitHub, run this from the target project for interactive selection:
+From the target project, use a reviewed commit for interactive selection:
 
 ```bash
-npx skills add EduardoV-dev/my-skills
+npx skills add EduardoV-dev/skills@REVIEWED_COMMIT_SHA --agent universal --copy
 ```
 
 Select **`ev-code-rules`** and only the technology companions the project needs. The CLI does not
@@ -233,12 +234,13 @@ automatically select the core when you select a companion.
 | `ev-react-rules` | React components, hooks, state, safe rendering, and applicable UI testing |
 | `ev-nextjs-rules` | Next.js routes, rendering, Server Actions, and client/server environment boundaries |
 | `ev-nestjs-rules` | NestJS plural grouping, validated body DTOs, optimistic locking, global validation, `/api`, OpenAPI/Scalar at `/docs`, health contracts, injected-service naming, and test ownership |
+| `ev-api-contracts` | First-party JSON APIs, optimistic locking, and pagination |
 | `ev-postgres` | PostgreSQL timestamp precision, optimistic and pessimistic locking, and transaction boundaries |
 
 For explicit selection, for example in a React + TypeScript project:
 
 ```bash
-npx skills add EduardoV-dev/my-skills \
+npx skills add EduardoV-dev/skills@REVIEWED_COMMIT_SHA --agent universal --copy \
   --skill ev-code-rules \
   --skill ev-typescript-rules \
   --skill ev-react-rules
@@ -247,7 +249,7 @@ npx skills add EduardoV-dev/my-skills \
 List skills without installing:
 
 ```bash
-npx skills add EduardoV-dev/my-skills --list
+npx skills add EduardoV-dev/skills --list
 ```
 
 Before publishing, verify discovery locally from this repository with `npx skills add . --list`.
