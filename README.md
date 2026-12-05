@@ -23,7 +23,7 @@ requirements, preinstall reviewed copies for the target agent; bootstrap reuses 
 From the target directory, install the setup skill:
 
 ```bash
-npx skills add EduardoV-dev/my-skills --skill ev-project-setup
+npx skills add EduardoV-dev/my-skills --agent universal --copy --skill ev-project-setup
 ```
 
 Restart your agent and ask: **“Use ev-project-setup to bootstrap this repository.”** The skill shows
@@ -39,6 +39,9 @@ The starter includes scoped CI, project docs and backlog, applicable skills, and
 and Git hooks. Setup ensures local `main` and `development` exist and applies changes on
 `development`. Repos without commits get one empty initial commit on `main`. UI projects get
 Humanizer and Impeccable with Codex design hooks enabled by default; review them in Codex `/hooks`.
+Scaffolding reuses shared skills from `~/.agents/skills/` and installs missing skills into the
+project's `.agents/skills/`. `AGENTS.md` holds shared guidance; `.codex/hooks.json` for Impeccable
+is the only agent-specific file scaffolding writes.
 See the [bootstrap workflow](skills/ev-project-setup/references/bootstrap.md).
 
 ## Migrate an existing repository
@@ -52,10 +55,10 @@ them and compares verification results with the existing setup. See the
 
 ## Wire skills into an existing project
 
-1. From the target project, install the setup skill and coding core for your agent:
+1. From the target project, install the setup skill and coding core in the shared skill path:
 
    ```bash
-   npx skills add EduardoV-dev/my-skills \
+   npx skills add EduardoV-dev/my-skills --agent universal --copy \
      --skill ev-project-setup \
      --skill ev-coding-standards \
      --skill ev-code-rules

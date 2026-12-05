@@ -40,7 +40,7 @@ Vite+. Existing CI and hooks are integrations too; reuse their checks rather tha
 
 Show the Git plan, proposed moves, affected paths and scripts, tooling decisions, lockfile changes,
 and missing skills from the [bootstrap skill table](bootstrap.md#skill-selection-during-bootstrap).
-Show the same external install details and project wiring writes as in the [bootstrap plan](bootstrap.md).
+Use the same shared skill destinations and project wiring writes as in the [bootstrap plan](bootstrap.md).
 Include the [Codex Impeccable hook setup](impeccable.md) for UI targets unless declined. Identify
 conflicts explicitly: for example, keeping npm and adopting the EV pnpm workspace are incompatible.
 If a retained tool needs path changes or a monorepo root placement exception, explain the minimum

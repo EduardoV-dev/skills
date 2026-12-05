@@ -46,14 +46,14 @@ commands, docs, workflow filenames, and unique job IDs. A standalone app still l
 
 Ask in one prompt about Vite+ (format, lint, test), Commitlint with Conventional Commits, Husky +
 lint-staged, OpenSpec, and the Turborepo skill (monorepo only). Default to Vite+; if declined, use
-working framework-compatible alternatives for the same checks and list them in stage 4. Confirm the
-target agent here if not known. Always include GitHub Actions CI and the docs/backlog structure.
+working framework-compatible alternatives for the same checks and list them in stage 4. Always
+include GitHub Actions CI and the docs/backlog structure.
 
 ## 4/5 — Review and confirm
 
 Show the target root, named app paths, frameworks, Prisma owner and backend Compose path when
 applicable, tooling, CI targets, and the Git plan. Show the planned external installs with their
-sources (repository or package), install scope, and target agent. Include Codex Impeccable hooks for
+sources (repository or package) and shared project destinations. Include Codex Impeccable hooks for
 UI projects unless explicitly declined, project wiring writes (`AGENTS.md` and `.gitignore`), any
 approved OpenSpec initialization, and any standalone/full stack correction. Ask once for approval,
 or reuse explicit approval of the same plan. If declined or important choices remain unresolved,
@@ -65,9 +65,10 @@ install, or run an interactive installer.
 Follow this execution checklist without presenting it as additional numbered interview stages.
 Prepare [Git](git.md) first; only start project changes once `development` is checked out.
 
-1. Resolve existing skills; install missing approved skills in the target's scope using the table
-   below. Load full EV core and applicable domain/technology rules before affected scaffolding.
-   Confirm installers will not resolve the target to an ancestor. Never overwrite installed skills.
+1. Resolve existing shared skills; install missing approved skills using the table below. Load full
+   EV core and applicable domain/technology rules before affected scaffolding. Before running a
+   starter or installer, confirm its write destinations stay within the target and respect the
+   [shared-path rule](../SKILL.md#hard-rules). Skip unsupported integrations and report the gap.
 2. Use official TypeScript starters or minimal framework-native equivalents. Verify version-specific
    flags against official docs, disable nested Git and package installs for monorepo apps, remove
    conflicting starter tooling, and produce a single reproducible lockfile. Keep framework-native
@@ -75,29 +76,32 @@ Prepare [Git](git.md) first; only start project changes once `development` is ch
    For persistence, follow the [database scaffold](database.md) for Prisma ownership, environment
    examples, and backend-local PostgreSQL Compose. Verify against a disposable local database only.
 3. Apply [tooling, hooks and CI](tooling.md). Create `docs/project/README.md` to record confirmed
-   layout, stack, tooling (including what was declined), and selected agent for later repairs,
+   layout, stack, and tooling (including what was declined) for later repairs,
    and use the [backlog guide](../assets/backlog.md) for `docs/backlog/README.md`. Create missing
    docs without inventing product stories or replacing existing docs. Link them from the root README.
-   If OpenSpec is approved and available, run `openspec init` from the target root once, selecting the
-   approved agent (`openspec init --tools <tool-id>` for supported noninteractive use). If approved
-   but unavailable, use the catalog CLI (`@fission-ai/openspec`) via a project-safe one-off runner,
-   or report the gap. Preserve existing `openspec/` and agent instructions; never force reinitialize.
+   If OpenSpec is approved, use `openspec init --tools none` from the target root to create only
+   `openspec/` when the shared workflow skills already exist. If they are missing, use
+   `openspec init --tools agents` only if that version can install into the project's
+   `.agents/skills/` without replacing installed skills. Pass `--scope project` where supported;
+   otherwise verify output paths in a disposable directory. If shared installation is unsupported,
+   use `--tools none` and report missing workflow coverage. If the CLI is unavailable, use
+   `@fission-ai/openspec` via a project-safe one-off runner or report the gap. Preserve existing
+   `openspec/`; never force reinitialize.
 4. Apply [wiring](setup.md) and its helper check. In the root README document prerequisites, install,
    environment, start commands, local URLs, and checks. Run frozen install, format check, lint,
    typecheck, unit tests, and build; smoke-test each starter and stop any process started for that
    check. Validate hooks and CI as described in the tooling reference. Report failing or unverified
-   steps and the exact commands to finish; do not call a partial scaffold runnable.
+   steps and the exact commands to finish; do not call a partial scaffold runnable. Check that no
+   agent-specific files changed except the approved Impeccable hook manifest.
 
 ## Skill selection during bootstrap
 
 Use these packaged catalog entries without finding the source checkout. Combine matching rows and
-deduplicate by skill name. Reuse readable installed skills for the selected agent, including reviewed
-copies the user preinstalled, and report shadowing. Use
-`npx --yes skills add <source> --skill <names> --agent <agent-id> -y` from the target root
-for missing entries that use Skills CLI. Check supported IDs and CLI options before running;
-provider IDs can differ between installers. Do not use global flags or install for every agent.
-Codex design hooks are the UI-specific addition below, even when using a different agent for the
-rest of the project skills.
+deduplicate by skill name. Reuse readable project `.agents/skills/` and `~/.agents/skills/` copies,
+including reviewed copies the user preinstalled. Prefer the project copy and report shadowing.
+Use `npx --yes skills add <source> --skill <names> --agent universal --copy -y` from the target root
+only for missing entries that use Skills CLI. Do not overwrite existing skill directories or fall
+back to per-agent or global installs. If the CLI does not support `universal`, report the gap.
 
 | Applies when | Skill(s) | Catalog source / installer |
 | --- | --- | --- |
@@ -105,12 +109,12 @@ rest of the project skills.
 | React, Next.js, NestJS, first-party JSON API, or PostgreSQL | Matching `ev-react-rules`, `ev-nextjs-rules`, `ev-nestjs-rules`, `ev-api-contracts`, or `ev-postgres` | `EduardoV-dev/my-skills` |
 | Monorepo and selected in stage 3 | `turborepo` | `vercel/turborepo` |
 | UI (including static sites) | `humanizer` | `blader/humanizer` |
-| UI (including static sites) | Impeccable and [Codex design hooks](impeccable.md) | `npx --yes impeccable install -y --providers=codex --scope=project` |
+| UI (including static sites) | Impeccable and Codex design hooks | [Shared Impeccable install and hook exception](impeccable.md) |
 | Astro | `astro` | `withastro/agent-skills` |
 | React usage, including Next.js or Astro with React | `vercel-react-best-practices`, `vercel-composition-patterns` | `vercel-labs/agent-skills` |
 | NestJS | `nestjs-best-practices` | `kadajett/agent-nestjs-skills` |
 | Neon selected (not plain PostgreSQL) | `neon-postgres` | `neondatabase/agent-skills` |
 
-Verify the resulting skill files resolve for the selected agent; a new session may be needed for
-discovery. During bootstrap read applicable installed bodies and references from their resolved
-paths if necessary. Do not start optional third-party interviews or install other extra hooks.
+Verify the resulting skills resolve from shared paths. A new session may be needed for discovery;
+report agents that cannot read the shared paths. Read applicable installed bodies and references
+from their resolved paths. Do not start optional third-party interviews or install other extra hooks.

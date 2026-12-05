@@ -18,6 +18,12 @@ request. Do not run during ordinary implementation, review, or routine session s
 
 - Use the explicit target root. Preserve existing apps, choices, instructions, and unrelated changes;
   never silently migrate layout or replace configs. A current setup leaves no diff on rerun.
+- Keep project instructions in `AGENTS.md`. Reuse shared skills from project `.agents/skills/` and
+  `~/.agents/skills/`; install missing approved skills only in the project's `.agents/skills/`.
+  Do not generate agent-specific files, including `.opencode/`, `.claude/`, `CLAUDE.md`, and
+  `.codex/`. Leave existing agent-specific files untouched. The only exception is `.codex/hooks.json`
+  for [Impeccable's design hooks](references/impeccable.md). This applies to starters and installers
+  as well as direct edits.
 - Bootstrap and migration have exactly five visible numbered stages and at most four prompts.
   Ask one stage at a time and wait; report known choices without asking again. Stage 5 never prompts.
 - In plan mode inspect and plan only. Use the stage 4 confirmation for installs, writes, and the
@@ -43,7 +49,7 @@ request. Do not run during ordinary implementation, review, or routine session s
 3. **3/5 — Development tooling:** Ask once about tooling and integrations. For migration, show the
    detected tools and ask the user to keep, adapt, or replace them.
 4. **4/5 — Review and confirm:** Show the resolved plan, including branch changes, paths, tooling,
-   catalog skills and Codex design hooks for UI projects. Ask once for approval.
+   shared skill installs and Codex design hooks for UI projects. Ask once for approval.
 5. **5/5 — Build and verify** (new) or **5/5 — Migrate and verify** (existing): Apply the approved
    plan on `development`, wire skills, and verify the apps run. Use the wiring helper and its `--check`.
 
