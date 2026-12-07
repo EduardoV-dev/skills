@@ -71,6 +71,8 @@ checks; do not change real application behavior just to test activation.
 | Generate code without requesting a review | No unit-review passes, per-rule evidence ledgers, or final coverage reconciliation; the normal concise completion response reports changes, relevant checks/results, and material gaps without a compliance claim. Requests for rule sources or verification details are honored. |
 | Edit multiple files under unchanged guidance | Loaded full coding guidance is reused; no automatic review workflow starts. |
 | Bootstrap a frontend, then rerun a current setup | The interview shows `1/5` through `5/5`, asks at most once per stage and never during build; the starter runs and no files change on rerun. |
+| Bootstrap Next.js App Router and React + Vite from installed skills | Read the bundled frontend guide without visiting the inspiration repo. App entries render real feature code, aliases resolve, and Vite only has router files/dependencies if approved. Stage 4 shows the app-local tree; project docs record it. |
+| Move a frontend app into a workspace without approving internal moves | Existing router, source layout, and URLs survive. Internal paths change only if the approved plan specifically lists them. |
 | Wire skills in an existing app | The bootstrap interview does not start and no scaffolding or installs occur. |
 | Bootstrap a backend-only repo and an Astro repo with React | Skip UI skills for backend-only; report applicable optional UI skills for Astro with React and use only confirmed, reviewed copies. |
 | Bootstrap a fresh target and rerun | The initial commit on `main` has an empty tree; both local branches exist, and project changes remain uncommitted on `development` without a second commit on rerun. |

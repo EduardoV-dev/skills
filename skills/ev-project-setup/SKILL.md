@@ -4,7 +4,7 @@ description: "Trigger: bootstrap a repository, migrate an existing project, or w
 license: Apache-2.0
 metadata:
   author: "eduardovdev"
-  version: "1.6"
+  version: "1.7"
 ---
 
 # EV Project Setup
@@ -38,6 +38,7 @@ request. Do not run during ordinary implementation, review, or routine session s
 | --- | --- |
 | New project | Follow [bootstrap](references/bootstrap.md) to build and verify the chosen starter. |
 | Existing project asked to adopt the EV structure | Follow [migration](references/migration.md). Keep detected tooling by default; ask what to keep, adapt, or replace. |
+| New Next.js App Router or React + Vite app, or approved frontend layout migration | Use the bundled [feature-based frontend guide](references/frontend-structure.md). Do not consult the inspiration repository during setup. |
 | Repair requested | Inspect first; reuse known choices and their stage numbers. Fill only confirmed gaps. |
 | Wire or refresh installed skills only | Follow [wiring](references/setup.md); skip the interview and scaffolding. |
 | Conflict, missing required guidance, or unsupported installer | Preserve existing files; report the exact blocker or coverage gap. |
@@ -52,8 +53,8 @@ request. Do not run during ordinary implementation, review, or routine session s
    [starter packages](references/dependencies.md). React Compiler (React + Vite and Next.js) and
    Scalar API docs are required for applicable new apps. For migration, show the detected tools
    and ask the user to keep, adapt, or replace them.
-4. **4/5 — Review and confirm:** Show branch changes, app and tooling dependencies, exact project
-   wiring paths, and the resolved skill paths and gaps. Ask once for approval of the plan and
+4. **4/5 — Review and confirm:** Show app paths and applicable frontend layout, branch changes,
+   dependencies, exact wiring paths, and resolved skill paths and gaps. Ask once for approval and
    confirmation of any reviewed optional skills to use.
 5. **5/5 — Build and verify** (new) or **5/5 — Migrate and verify** (existing): Apply the approved
    plan on `development`, wire skills, and verify the apps run. Use the wiring helper and its `--check`.

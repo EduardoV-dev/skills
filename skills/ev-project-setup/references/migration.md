@@ -19,6 +19,9 @@ Report detected app names, shared packages, frameworks, language, database/ORM, 
 Preserve them unless the user requests a change. Ask once if an app boundary, rename, or requested
 stack change is unresolved; use the [Prisma ownership choices](database.md) for an approved move
 or addition. Do not treat bootstrap defaults as a request to convert existing source or data.
+For Next.js App Router and React + Vite, inspect the active router or entry point, source layout,
+and aliases. Treat adopting [feature-based frontend structure](frontend-structure.md) as distinct
+from moving an app into `apps/`; a workspace move alone does not authorize rearranging app internals.
 
 ## 3/5 — Development tooling
 
@@ -39,6 +42,8 @@ Vite+. Existing CI and hooks are integrations too; reuse their checks rather tha
 ## 4/5 — Review and confirm
 
 Show the Git plan, proposed moves, affected paths and scripts, tooling decisions, and lockfile changes.
+Include any proposed frontend source-to-destination moves, alias changes, and routes to verify in the
+same approval. Preserve the current router and URLs by default.
 Apply [bootstrap skill selection](bootstrap.md#skill-selection-during-bootstrap) to affected work.
 Show resolved skill paths, missing coverage, and the exact paths for `AGENTS.md` and `.gitignore`.
 If optional copies resolved, confirm in the approval prompt which ones the user has reviewed and wants to use.
@@ -59,6 +64,8 @@ equivalence. Stop before moving paths with unresolved conflicts or overlapping c
 Apply the approved moves in place. Update affected workspace manifests, imports and aliases,
 framework paths, environment file locations, scripts, hooks, CI, and deployment references. Preserve
 working versions where possible, existing tests, secret handling, and database migration history.
+For approved frontend layout changes, apply the local [frontend guide](frontend-structure.md#apply-and-verify)
+and compare affected route behavior with the baseline, including direct navigation where applicable.
 With an approved package-manager switch, verify a frozen install using the new lockfile before
 removing the old one. Reuse retained verification commands in the new layout; follow the
 [tooling reference](tooling.md) for approved additions or adaptations.

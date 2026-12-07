@@ -32,7 +32,7 @@ the same question again. Skip frontend/backend choices that do not apply.
 | Area | Choices |
 | --- | --- |
 | Product | Frontend, backend, or full stack |
-| Frontend | React (Vite), Astro, or Next.js; React integration in Astro only when selected |
+| Frontend | React + Vite, Astro, or Next.js App Router; React integration in Astro only when selected |
 | Backend | Express.js, NestJS, or Hono for a separate API; a framework's own server for a single integrated app |
 | Database | None or PostgreSQL + Prisma (default when persistence is needed); use Neon only when selected |
 
@@ -53,7 +53,9 @@ include GitHub Actions CI and the docs/backlog structure.
 ## 4/5 — Review and confirm
 
 Show the target root, named app paths, frameworks, Prisma owner and backend Compose path when
-applicable, tooling, CI targets, and the Git plan. List exact runtime and development dependency
+applicable, tooling, CI targets, and the Git plan. For Next.js App Router and React + Vite, use the
+bundled [frontend guide](frontend-structure.md#apply-and-verify) to show each app's planned
+feature-based tree and router choice. List exact runtime and development dependency
 sources and project destinations. List the resolved skill paths and gaps from [skill selection](#skill-selection-during-bootstrap).
 Name the exact project wiring paths (`<target>/AGENTS.md` and `<target>/.gitignore`), any approved
 OpenSpec initialization, and any standalone/full stack correction. Ask once for approval and, if
@@ -74,11 +76,13 @@ Follow this execution checklist without presenting it as additional numbered int
    flags against official docs, disable nested Git and package installs for monorepo apps, remove
    conflicting starter tooling, and produce a single reproducible lockfile. Keep framework-native
    `dev` and `build` commands. Add an actual starter page or API response and a non-watch unit test.
+   Apply the [feature-based frontend layout](frontend-structure.md) to new App Router and React + Vite apps.
    For persistence, follow the [database scaffold](database.md) for Prisma ownership, environment
    examples, and backend-local PostgreSQL Compose. Verify against a disposable local database only.
 3. Apply the approved [app dependencies and configuration](dependencies.md#configure-the-starter)
    and [tooling, hooks and CI](tooling.md). Create `docs/project/README.md` to record confirmed
-   layout, stack, tooling, and package choices by app (including what was declined) for later repairs,
+    layout (including frontend structure), stack, tooling, and package choices by app (including
+    what was declined) for later repairs,
    and use the [backlog guide](../assets/backlog.md) for `docs/backlog/README.md`. Create missing
    docs without inventing product stories or replacing existing docs. Link them from the root README.
    For approved OpenSpec initialization, use the already available CLI from the target root with
@@ -88,7 +92,8 @@ Follow this execution checklist without presenting it as additional numbered int
 4. Apply [wiring](setup.md) and its helper check. In the root README document prerequisites, install,
    environment, start commands, local URLs, and checks. Run frozen install, format check, lint,
    typecheck, unit tests, and build; smoke-test each starter and stop any process started for that
-   check. Verify [dependencies and integrations](dependencies.md#verification), hooks, and CI.
+    check. Verify the applicable [frontend layout](frontend-structure.md#apply-and-verify),
+    [dependencies and integrations](dependencies.md#verification), hooks, and CI.
    Report failing or unverified steps and the exact verification commands to finish; do not call a
    partial scaffold runnable. Check that no skill or agent-specific files changed.
 

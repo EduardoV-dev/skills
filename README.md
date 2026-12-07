@@ -35,6 +35,9 @@ decisions, and repairs only missing setup on reruns.
 Stage 3 also offers [recommended starter packages](skills/ev-project-setup/references/dependencies.md).
 New React + Vite and Next.js apps always enable React Compiler, and new APIs always serve Scalar
 documentation at `/docs` from their OpenAPI contract.
+New Next.js App Router and React + Vite apps use the bundled
+[feature-based frontend layout](skills/ev-project-setup/references/frontend-structure.md), adapted
+from Bulletproof React. The installed guide contains the setup rules; no upstream lookup is needed.
 
 Choose a standalone TypeScript app or a Turborepo + pnpm monorepo with `apps/` and `packages/`.
 Monorepo app names default to `web-app` and `api` when applicable and can be overridden. In a
