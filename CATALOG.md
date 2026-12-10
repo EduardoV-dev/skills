@@ -65,21 +65,28 @@ See [Grill Me under Human Slop](#human-slop) for stress-testing a plan before im
 | --- | --- | --- | --- |
 | [Create Verification Skill](https://www.skills.sh/cursor/plugins/create-verification-skill) | Generate a project-local skill that exercises the real app and captures evidence of user-facing behavior. | [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/main/pstack) | `npx skills add cursor/plugins@REVIEWED_COMMIT_SHA --skill create-verification-skill` |
 
-## Frontend
+### UI Slop
 
 | Skill/tool | Use | Source | Install |
 | --- | --- | --- | --- |
-| Impeccable | Design, critique, and refine frontend interfaces. | [Impeccable getting started](https://impeccable.style/tutorials/getting-started/) | `npx impeccable@REVIEWED_VERSION install` |
-| Astro | Build Astro components and pages, configure SSR and content collections, and deploy Astro sites. | [astrolicious/agent-skills](https://github.com/astrolicious/agent-skills) | `npx skills add https://github.com/astrolicious/agent-skills --skill astro` |
-| Vercel React Best Practices | Review and improve React performance practices. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-best-practices` |
-| Vercel Composition Patterns | Apply React component composition patterns. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-composition-patterns` |
+| Impeccable | Design, critique, and refine interfaces; detect common AI-generated design patterns. | [Paul Bakaus](https://impeccable.style/) | `npx impeccable@REVIEWED_VERSION install` |
+| Better Interface Skills | Review accessibility, layout, copy, typography, color, UI polish, and motion in one ranked report. | [Jakub Krehel](https://github.com/jakubkrehel/skills) | `npx skills add jakubkrehel/skills@REVIEWED_COMMIT_SHA --skill better-interface` |
+| Emil Kowalski’s Skills | Design and refine interface motion, including timing, easing, and transitions. | [Emil Kowalski](https://github.com/emilkowalski/skills) | `npx skills add emilkowalski/skills@REVIEWED_COMMIT_SHA --skill emil-design-eng` |
 
-### Impeccable design hooks
+#### Impeccable design hooks
 
 To enable hooks for Codex, run the reviewed Impeccable installer yourself from the target project,
 choose Codex and project scope, and select automatic design checks. Check the resulting
 `.codex/hooks.json` and the scripts it calls before trusting them in Codex `/hooks`. See the
 [upstream hook guide](https://impeccable.style/docs/hooks).
+
+## Frontend
+
+| Skill/tool | Use | Source | Install |
+| --- | --- | --- | --- |
+| Astro | Build Astro components and pages, configure SSR and content collections, and deploy Astro sites. | [astrolicious/agent-skills](https://github.com/astrolicious/agent-skills) | `npx skills add https://github.com/astrolicious/agent-skills --skill astro` |
+| Vercel React Best Practices | Review and improve React performance practices. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-best-practices` |
+| Vercel Composition Patterns | Apply React component composition patterns. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `npx skills add https://github.com/vercel-labs/agent-skills --skill vercel-composition-patterns` |
 
 ## Backend
 
