@@ -43,35 +43,35 @@ See [Grill Me under Human Slop](#human-slop) for stress-testing a plan before im
 
 | Skill | Use | Source | Install |
 | --- | --- | --- | --- |
-| [Deslop](https://www.skills.sh/cursor/plugins/deslop) | Clean up unnecessary comments, redundant checks, and unsafe casts in a branch diff. | [cursor/plugins](https://github.com/cursor/plugins) | `npx skills add cursor/plugins@REVIEWED_COMMIT_SHA --skill deslop` |
-| [Thermo-Nuclear Code Quality Review](https://www.skills.sh/cursor/plugins/thermo-nuclear-code-quality-review) | Review branch changes for maintainability and look for simpler implementations that preserve behavior. | [cursor/plugins](https://github.com/cursor/plugins) | `npx skills add cursor/plugins@REVIEWED_COMMIT_SHA --skill thermo-nuclear-code-quality-review` |
-| [Migrate Oxlint Config](https://www.skills.sh/cloudflare/oxlint-config/migrate-oxlint-config) | Adopt Cloudflare’s Oxlint preset incrementally while preserving applicable project rules and type checks. | [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config) | `npx skills add cloudflare/oxlint-config@REVIEWED_COMMIT_SHA --skill migrate-oxlint-config` |
+| [Deslop](https://www.skills.sh/cursor/plugins/deslop) | Clean up unnecessary comments, redundant checks, and unsafe casts in a branch diff. | [cursor/plugins](https://github.com/cursor/plugins) | `npx skills add cursor/plugins --skill deslop` |
+| [Thermo-Nuclear Code Quality Review](https://www.skills.sh/cursor/plugins/thermo-nuclear-code-quality-review) | Review branch changes for maintainability and look for simpler implementations that preserve behavior. | [cursor/plugins](https://github.com/cursor/plugins) | `npx skills add cursor/plugins --skill thermo-nuclear-code-quality-review` |
+| [Migrate Oxlint Config](https://www.skills.sh/cloudflare/oxlint-config/migrate-oxlint-config) | Adopt Cloudflare’s Oxlint preset incrementally while preserving applicable project rules and type checks. | [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config) | `npx skills add cloudflare/oxlint-config --skill migrate-oxlint-config` |
 
 ### Structural Slop
 
 | Skill | Use | Source | Install |
 | --- | --- | --- | --- |
-| [Improve Codebase Architecture](https://www.skills.sh/mattpocock/skills/improve-codebase-architecture) | Find refactors that simplify module interfaces and make behavior easier to test. Calls `codebase-design` from the same repository. | [Matt Pocock](https://github.com/mattpocock/skills) | `npx skills add mattpocock/skills@REVIEWED_COMMIT_SHA --skill improve-codebase-architecture --skill codebase-design` |
+| [Improve Codebase Architecture](https://www.skills.sh/mattpocock/skills/improve-codebase-architecture) | Find refactors that simplify module interfaces and make behavior easier to test. Calls `codebase-design` from the same repository. | [Matt Pocock](https://github.com/mattpocock/skills) | `npx skills add mattpocock/skills --skill improve-codebase-architecture --skill codebase-design` |
 
 ### Human Slop
 
 | Skill | Use | Source | Install |
 | --- | --- | --- | --- |
-| [Grill Me](https://www.skills.sh/mattpocock/skills/grill-me) | Use `grilling` to surface assumptions and resolve open decisions before implementation. | [Matt Pocock](https://github.com/mattpocock/skills) | `npx skills add mattpocock/skills@REVIEWED_COMMIT_SHA --skill grill-me --skill grilling` |
+| [Grill Me](https://www.skills.sh/mattpocock/skills/grill-me) | Use `grilling` to surface assumptions and resolve open decisions before implementation. | [Matt Pocock](https://github.com/mattpocock/skills) | `npx skills add mattpocock/skills --skill grill-me --skill grilling` |
 
 ### Trust Me Slop
 
 | Skill | Use | Source | Install |
 | --- | --- | --- | --- |
-| [Create Verification Skill](https://www.skills.sh/cursor/plugins/create-verification-skill) | Generate a project-local skill that exercises the real app and captures evidence of user-facing behavior. | [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/main/pstack) | `npx skills add cursor/plugins@REVIEWED_COMMIT_SHA --skill create-verification-skill` |
+| [Create Verification Skill](https://www.skills.sh/cursor/plugins/create-verification-skill) | Generate a project-local skill that exercises the real app and captures evidence of user-facing behavior. | [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/main/pstack) | `npx skills add cursor/plugins --skill create-verification-skill` |
 
 ### UI Slop
 
 | Skill/tool | Use | Source | Install |
 | --- | --- | --- | --- |
-| Impeccable | Design, critique, and refine interfaces; detect common AI-generated design patterns. | [Paul Bakaus](https://impeccable.style/) | `npx impeccable@REVIEWED_VERSION install` |
-| Better Interface Skills | Review accessibility, layout, copy, typography, color, UI polish, and motion in one ranked report. | [Jakub Krehel](https://github.com/jakubkrehel/skills) | `npx skills add jakubkrehel/skills@REVIEWED_COMMIT_SHA --skill better-interface` |
-| Emil Kowalski’s Skills | Design and refine interface motion, including timing, easing, and transitions. | [Emil Kowalski](https://github.com/emilkowalski/skills) | `npx skills add emilkowalski/skills@REVIEWED_COMMIT_SHA --skill emil-design-eng` |
+| Impeccable | Design, critique, and refine interfaces; detect common AI-generated design patterns. | [Paul Bakaus](https://impeccable.style/) | `npx impeccable install` |
+| Better Interface Skills | Review accessibility, layout, copy, typography, color, UI polish, and motion in one ranked report. | [Jakub Krehel](https://github.com/jakubkrehel/skills) | `npx skills add jakubkrehel/skills --skill better-interface` |
+| Emil Kowalski’s Skills | Design and refine interface motion, including timing, easing, and transitions. | [Emil Kowalski](https://github.com/emilkowalski/skills) | `npx skills add emilkowalski/skills --skill emil-design-eng` |
 
 #### Impeccable design hooks
 
