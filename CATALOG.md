@@ -70,7 +70,6 @@ See [Grill Me under Human Slop](#human-slop) for stress-testing a plan before im
 | Skill/tool | Use | Source | Install |
 | --- | --- | --- | --- |
 | Impeccable | Design, critique, and refine interfaces; detect common AI-generated design patterns. | [Paul Bakaus](https://impeccable.style/) | `npx impeccable install` |
-| Better Interface Skills | Review accessibility, layout, copy, typography, color, UI polish, and motion in one ranked report. | [Jakub Krehel](https://github.com/jakubkrehel/skills) | `npx skills add jakubkrehel/skills --skill better-interface` |
 | Emil Kowalski’s Skills | Design and refine interface motion, including timing, easing, and transitions. | [Emil Kowalski](https://github.com/emilkowalski/skills) | `npx skills add emilkowalski/skills --skill emil-design-eng` |
 
 #### Impeccable design hooks
