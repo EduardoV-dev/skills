@@ -1,4 +1,5 @@
 .atl/
 .serena/
+/.qa/
 __pycache__/
 *.py[cod]

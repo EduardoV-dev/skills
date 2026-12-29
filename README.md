@@ -175,6 +175,16 @@ and semantic conflict resolution require behavioral verification; metadata check
 Project wiring tests additionally cover byte-preserving updates, malformed markers, symlinks,
 paths containing spaces, and read-only drift detection.
 
+## Product QA
+
+Use [`ev-product-qa`](skills/ev-product-qa/SKILL.md) to plan or run Playwright QA for an OpenSpec
+change, a diff, or app modules. It checks user-facing requirements and edge cases, saves plans and
+results under the Git-ignored `.qa/` directory, and asks whether to remove or keep the data created
+during each round.
+
+Start with: **“Use ev-product-qa to plan QA for this change.”** Ask it to run the plan after reviewing
+it.
+
 ## Code cleanup
 
 Install the cleanup skills alongside the EV coding core:
