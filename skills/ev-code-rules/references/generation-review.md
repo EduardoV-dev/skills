@@ -12,10 +12,13 @@ Use other skills for functional reviews.
    or changed guidance when scope or sources change. Resolve missing required rules and policy conflicts.
 2. Implement the requested behavior using those rules. Preserve correctness, security, accessibility,
    and data integrity. Address defects encountered in scope; do not postpone known issues until review.
-3. Run relevant documented tests, lint/format checks, type checks, and builds as appropriate to the
-   change, following the general verification policy. Check affected consumers and integration when
-   contracts, shared configuration, authorization, or build inputs change. Reuse successful results
-   only while they cover the completed state; rerun affected checks after relevant changes.
+3. Choose verification based on what the completed change can affect. For a small, isolated code
+   change, run the narrowest documented check that covers it. For prose-only edits, skip code checks
+   unless they validate the edited material or are explicitly required. Run broader checks when
+   focused checks cannot cover the impact, and follow the general verification checklist for
+   substantial changes. Check affected consumers and integration when contracts, shared
+   configuration, authorization, or build inputs change. Reuse successful results while they still
+   cover the completed state; rerun only checks affected by later edits.
 4. At handoff, report what works, performed checks, and material verification gaps. Do not claim full
    standards compliance or comprehensive defect detection from automated checks alone.
 
